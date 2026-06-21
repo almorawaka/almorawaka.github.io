@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Asanka Lakmal Morawaka</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Asanka<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="certifications.html">Certifications</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="training.html">Training</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li class="nav-cv"><a href="cv.html">⬇ CV</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-content">
+  <div class="page-hero">
+    <h1>Get In Touch</h1>
+    <p>Let's connect and collaborate</p>
+  </div>
+
+  <section class="section section-alt">
+    <div class="section-inner">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Reach Out</h2>
+      <div class="section-divider"></div>
+
+      <div class="contact-grid">
+
+        <!-- Info side -->
+        <div class="reveal">
+          <p style="color:var(--slate);line-height:1.9;margin-bottom:2rem;">
+            I'm open to professional inquiries, collaborations, and discussions on
+            biomedical engineering topics. Feel free to reach out through any of the
+            channels below.
+          </p>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div>
+              <div class="contact-info-label">Location</div>
+              <div class="contact-info-value">Sri Lanka</div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🔗</div>
+            <div>
+              <div class="contact-info-label">LinkedIn</div>
+              <div class="contact-info-value">
+                <a href="https://lk.linkedin.com/in/asanka-lakmal-morawaka-6a46043a"
+                   target="_blank" style="color:var(--accent);">
+                  linkedin.com/in/asanka-lakmal-morawaka
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value" style="color:var(--muted);font-size:0.88rem;">
+                Add your email address here
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value" style="color:var(--muted);font-size:0.88rem;">
+                Add your phone number here
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;padding:1.25rem;background:var(--accent-light);border-radius:var(--radius-md);border:1px solid var(--blue-200);">
+            <div style="font-size:0.85rem;color:var(--blue-700);font-weight:500;">💡 Tip: Contact Form</div>
+            <p style="font-size:0.82rem;color:var(--muted);margin-top:0.25rem;line-height:1.6;">
+              To make the form actually send emails, sign up for free at
+              <a href="https://formspree.io" target="_blank" style="color:var(--accent);">formspree.io</a>
+              and replace <code style="font-family:var(--font-mono);background:white;padding:1px 4px;border-radius:3px;">YOUR_FORM_ID</code>
+              in the form action attribute.
+            </p>
+          </div>
+        </div>
+
+        <!-- Form side -->
+        <div class="card reveal">
+          <h3 style="color:var(--navy);margin-bottom:1.5rem;">Send a Message</h3>
+          <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="form-group">
+              <label class="form-label" for="name">Full Name</label>
+              <input class="form-input" type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="your@email.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="subject">Subject</label>
+              <input class="form-input" type="text" id="subject" name="subject" placeholder="What's this about?" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Message</label>
+              <textarea class="form-textarea" id="message" name="message" placeholder="Your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-blue" style="width:100%;justify-content:center;margin-top:0.5rem;">
+              Send Message →
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-name">Asanka Lakmal Morawaka</div>
+        <div class="footer-sub">Biomedical Engineer · Sri Lanka</div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a><a href="about.html">About</a>
+        <a href="experience.html">Experience</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Asanka Lakmal Morawaka · Built with GitHub Pages</div>
+  </footer>
+</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
