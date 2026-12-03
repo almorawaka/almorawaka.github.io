@@ -1,0 +1,190 @@
+<!--
+  BIOMEDICAL MANUAL LIBRARY — paste into a Blogger PAGE (Pages > New page > switch to "HTML view").
+  1. Replace ca-pub-XXXXXXXXXXXXXXXX and the data-ad-slot numbers with your own AdSense values
+     (or delete the two <ins> blocks and rely on Auto ads).
+  2. Edit the MANUALS list near the bottom. One line per manual.
+     - drive: the Google Drive file ID (the part between /d/ and /view in the share link).
+              File must be shared as "Anyone with the link – Viewer".
+     - post:  URL of the blog post you wrote for that manual (recommended: that is where the ads earn).
+              If left empty, the button opens a quick viewer on this page instead.
+-->
+<style>
+.bml{font-family:inherit;max-width:1100px;margin:0 auto;color:#1f2933}
+.bml *{box-sizing:border-box}
+.bml-hero{background:linear-gradient(135deg,#0b4f6c,#1d7a8c);color:#fff;border-radius:14px;padding:28px 24px;margin-bottom:18px}
+.bml-hero h2{margin:0 0 6px;font-size:1.7em;color:#fff}
+.bml-hero p{margin:0;opacity:.9;line-height:1.5}
+.bml-tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.bml-search{flex:1 1 260px;padding:12px 14px;border:2px solid #d0d7de;border-radius:10px;font-size:1em}
+.bml-search:focus{outline:none;border-color:#1d7a8c}
+.bml-select{padding:12px;border:2px solid #d0d7de;border-radius:10px;font-size:1em;background:#fff}
+.bml-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bml-chip{border:1px solid #c5d3dc;background:#f4f8fa;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.9em}
+.bml-chip.on{background:#1d7a8c;border-color:#1d7a8c;color:#fff}
+.bml-count{font-size:.9em;color:#52606d;margin:6px 0 12px}
+.bml-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.bml-card{border:1px solid #e1e7ec;border-radius:12px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:6px;transition:box-shadow .15s}
+.bml-card:hover{box-shadow:0 4px 18px rgba(11,79,108,.12)}
+.bml-cat{font-size:.75em;text-transform:uppercase;letter-spacing:.05em;color:#1d7a8c;font-weight:700}
+.bml-card h3{margin:0;font-size:1.08em;line-height:1.3}
+.bml-meta{font-size:.85em;color:#52606d}
+.bml-tag{display:inline-block;font-size:.75em;padding:2px 8px;border-radius:6px;background:#eef2f5;margin-right:4px}
+.bml-tag.svc{background:#fff1e0;color:#9a5b00}
+.bml-btn{margin-top:auto;display:inline-block;text-align:center;background:#0b4f6c;color:#fff!important;text-decoration:none!important;padding:10px;border-radius:8px;border:0;cursor:pointer;font-size:.95em}
+.bml-btn:hover{background:#1d7a8c}
+.bml-empty{padding:30px;text-align:center;color:#52606d;border:1px dashed #c5d3dc;border-radius:12px}
+.bml-ad{margin:22px 0;min-height:100px;text-align:center}
+.bml-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;z-index:99999;padding:16px}
+.bml-modal.open{display:flex;flex-direction:column}
+.bml-modal-bar{display:flex;justify-content:space-between;align-items:center;color:#fff;gap:10px;padding-bottom:10px}
+.bml-modal-bar a,.bml-modal-bar button{color:#fff;background:#1d7a8c;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;text-decoration:none;font-size:.9em}
+.bml-modal iframe{flex:1;width:100%;border:0;border-radius:8px;background:#fff}
+.bml-note{font-size:.8em;color:#7b8794;margin-top:24px;line-height:1.5}
+</style>
+
+<div class="bml" id="bml">
+  <div class="bml-hero">
+    <h2>Biomedical Equipment Manual Library</h2>
+    <p>Read user and service manuals for medical and laboratory equipment online — free, no sign-up.
+       Each manual comes with practical notes, common faults and maintenance tips from 17+ years of field experience.</p>
+  </div>
+
+  <div class="bml-tools">
+    <input class="bml-search" id="bml-q" type="search" placeholder="Search by equipment, brand or model (e.g. centrifuge, Mindray, BC-3000)" aria-label="Search manuals">
+    <select class="bml-select" id="bml-type" aria-label="Manual type">
+      <option value="">All manual types</option>
+      <option>User Manual</option>
+      <option>Service Manual</option>
+      <option>Quick Guide</option>
+    </select>
+  </div>
+  <div class="bml-chips" id="bml-chips"></div>
+
+  <!-- AdSense unit #1 (below search). Keep it away from the buttons to avoid accidental clicks. -->
+  <div class="bml-ad">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <div class="bml-count" id="bml-count"></div>
+  <div class="bml-grid" id="bml-grid"></div>
+
+  <!-- AdSense unit #2 (after the list) -->
+  <div class="bml-ad">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <p class="bml-note">Manuals are shared for education and maintenance reference. All trademarks belong to their owners.
+    If you are a rights holder and want a document removed, please use the Contact page and it will be taken down promptly.
+    Servicing medical equipment should only be carried out by trained personnel following the manufacturer's procedures.</p>
+</div>
+
+<div class="bml-modal" id="bml-modal" role="dialog" aria-modal="true" aria-label="Manual viewer">
+  <div class="bml-modal-bar">
+    <strong id="bml-mtitle"></strong>
+    <span><a id="bml-mopen" href="#" target="_blank" rel="noopener">Open in new tab</a>
+    <button type="button" id="bml-mclose">✕ Close</button></span>
+  </div>
+  <iframe id="bml-mframe" title="PDF manual viewer" allow="autoplay"></iframe>
+</div>
+
+<script>
+(function () {
+  /* ====== EDIT YOUR MANUALS HERE ======
+     cat   : category (becomes a filter chip)
+     type  : "User Manual" | "Service Manual" | "Quick Guide"
+     drive : Google Drive file ID
+     post  : link to your blog post about this manual (leave "" to use the quick viewer) */
+  var MANUALS = [
+    {title:"Example Centrifuge 5000", brand:"BrandName", model:"C-5000", cat:"Centrifuges", type:"User Manual", pages:48, lang:"English", drive:"PASTE_DRIVE_FILE_ID", post:""},
+    {title:"Example Hematology Analyzer", brand:"BrandName", model:"HA-300", cat:"Laboratory Analyzers", type:"Service Manual", pages:120, lang:"English", drive:"PASTE_DRIVE_FILE_ID", post:""},
+    {title:"Example Patient Monitor", brand:"BrandName", model:"PM-12", cat:"Patient Monitors", type:"User Manual", pages:96, lang:"English", drive:"PASTE_DRIVE_FILE_ID", post:""},
+    {title:"Example Infusion Pump", brand:"BrandName", model:"IP-7", cat:"Infusion Pumps", type:"Quick Guide", pages:12, lang:"English", drive:"PASTE_DRIVE_FILE_ID", post:""},
+    {title:"Example Biosafety Cabinet Class II", brand:"BrandName", model:"BSC-2", cat:"Biosafety Cabinets", type:"Service Manual", pages:64, lang:"English", drive:"PASTE_DRIVE_FILE_ID", post:""},
+    {title:"Example Autoclave 50L", brand:"BrandName", model:"AC-50", cat:"Sterilizers", type:"User Manual", pages:40, lang:"English", drive:"PASTE_DRIVE_FILE_ID", post:""}
+  ];
+  /* ==================================== */
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { q: "", cat: "", type: "" };
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  var cats = MANUALS.map(function (m) { return m.cat; })
+    .filter(function (c, i, a) { return c && a.indexOf(c) === i; }).sort();
+
+  function renderChips() {
+    var html = '<button type="button" class="bml-chip' + (state.cat ? '' : ' on') + '" data-cat="">All</button>';
+    cats.forEach(function (c) {
+      html += '<button type="button" class="bml-chip' + (state.cat === c ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    });
+    $("bml-chips").innerHTML = html;
+  }
+
+  function matches(m) {
+    if (state.cat && m.cat !== state.cat) return false;
+    if (state.type && m.type !== state.type) return false;
+    if (!state.q) return true;
+    var hay = [m.title, m.brand, m.model, m.cat, m.type].join(" ").toLowerCase();
+    return state.q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+  function render() {
+    var list = MANUALS.filter(matches);
+    $("bml-count").textContent = list.length + " of " + MANUALS.length + " manuals";
+    if (!list.length) {
+      $("bml-grid").innerHTML = '<div class="bml-empty">No manual found. Request it through the Contact page and it may be added.</div>';
+      return;
+    }
+    $("bml-grid").innerHTML = list.map(function (m) {
+      var i = MANUALS.indexOf(m);
+      var btn = m.post
+        ? '<a class="bml-btn" href="' + esc(m.post) + '">Read manual online</a>'
+        : '<button type="button" class="bml-btn" data-view="' + i + '">Read manual online</button>';
+      return '<div class="bml-card">' +
+        '<div class="bml-cat">' + esc(m.cat) + '</div>' +
+        '<h3>' + esc(m.title) + '</h3>' +
+        '<div class="bml-meta">' + esc(m.brand) + (m.model ? ' · Model ' + esc(m.model) : '') + '</div>' +
+        '<div><span class="bml-tag' + (m.type === "Service Manual" ? ' svc' : '') + '">' + esc(m.type) + '</span>' +
+        (m.pages ? '<span class="bml-tag">' + esc(m.pages) + ' pages</span>' : '') +
+        (m.lang ? '<span class="bml-tag">' + esc(m.lang) + '</span>' : '') + '</div>' +
+        btn + '</div>';
+    }).join("");
+  }
+
+  function openViewer(m) {
+    var id = encodeURIComponent(m.drive);
+    $("bml-mtitle").textContent = m.title + " — " + m.type;
+    $("bml-mframe").src = "https://drive.google.com/file/d/" + id + "/preview";
+    $("bml-mopen").href = "https://drive.google.com/file/d/" + id + "/view";
+    $("bml-modal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeViewer() {
+    $("bml-modal").classList.remove("open");
+    $("bml-mframe").src = "about:blank";
+    document.body.style.overflow = "";
+  }
+
+  $("bml-q").addEventListener("input", function (e) { state.q = e.target.value.trim().toLowerCase(); render(); });
+  $("bml-type").addEventListener("change", function (e) { state.type = e.target.value; render(); });
+  $("bml-chips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cat]"); if (!b) return;
+    state.cat = b.getAttribute("data-cat"); renderChips(); render();
+  });
+  $("bml-grid").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-view]"); if (b) openViewer(MANUALS[+b.getAttribute("data-view")]);
+  });
+  $("bml-mclose").addEventListener("click", closeViewer);
+  $("bml-modal").addEventListener("click", function (e) { if (e.target.id === "bml-modal") closeViewer(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeViewer(); });
+
+  // Support links like /p/manuals.html?q=centrifuge
+  var q = new URLSearchParams(location.search).get("q");
+  if (q) { $("bml-q").value = q; state.q = q.toLowerCase(); }
+
+  renderChips(); render();
+})();
+</script>
