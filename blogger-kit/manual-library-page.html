@@ -56,6 +56,7 @@
       <option>User Manual</option>
       <option>Service Manual</option>
       <option>Quick Guide</option>
+      <option>Service Guide</option>
     </select>
   </div>
   <div class="bml-chips" id="bml-chips"></div>
@@ -98,7 +99,9 @@
      post  : link to your blog post about this manual (leave "" to use the quick viewer) */
   var MANUALS = [
     // After publishing the post, paste its URL into post:"" (e.g. "https://beslakmal.blogspot.com/2026/12/resmed-stellar-100-150-user-guide-pdf.html")
-    {title:"ResMed Stellar 100 / 150 Ventilator", brand:"ResMed", model:"Stellar 100, Stellar 150", cat:"Ventilators", type:"User Manual", lang:"English", drive:"1lze5wn0h1y0iN8RNu1lxsYkBrsWSaQW1", post:""}
+    {title:"ResMed Stellar 100 / 150 Ventilator", brand:"ResMed", model:"Stellar 100, Stellar 150", cat:"Ventilators", type:"User Manual", lang:"English", drive:"1lze5wn0h1y0iN8RNu1lxsYkBrsWSaQW1", post:""},
+    // Guide-only entry (no PDF hosted): needs post:"" filled with the published post URL before it shows a button
+    {title:"HAMILTON-C3 Service Software Guide", brand:"Hamilton Medical", model:"HAMILTON-C3", cat:"Ventilators", type:"Service Guide", lang:"English", drive:"", post:""}
   ];
   /* ==================================== */
 
@@ -136,14 +139,17 @@
     }
     $("bml-grid").innerHTML = list.map(function (m) {
       var i = MANUALS.indexOf(m);
+      var label = m.drive ? 'Read manual online' : 'Read the guide';
       var btn = m.post
-        ? '<a class="bml-btn" href="' + esc(m.post) + '">Read manual online</a>'
-        : '<button type="button" class="bml-btn" data-view="' + i + '">Read manual online</button>';
+        ? '<a class="bml-btn" href="' + esc(m.post) + '">' + label + '</a>'
+        : m.drive
+          ? '<button type="button" class="bml-btn" data-view="' + i + '">' + label + '</button>'
+          : '<span class="bml-btn" style="opacity:.55;cursor:default">Coming soon</span>';
       return '<div class="bml-card">' +
         '<div class="bml-cat">' + esc(m.cat) + '</div>' +
         '<h3>' + esc(m.title) + '</h3>' +
         '<div class="bml-meta">' + esc(m.brand) + (m.model ? ' · Model ' + esc(m.model) : '') + '</div>' +
-        '<div><span class="bml-tag' + (m.type === "Service Manual" ? ' svc' : '') + '">' + esc(m.type) + '</span>' +
+        '<div><span class="bml-tag' + (/^Service/.test(m.type) ? ' svc' : '') + '">' + esc(m.type) + '</span>' +
         (m.pages ? '<span class="bml-tag">' + esc(m.pages) + ' pages</span>' : '') +
         (m.lang ? '<span class="bml-tag">' + esc(m.lang) + '</span>' : '') + '</div>' +
         btn + '</div>';

@@ -1,0 +1,212 @@
+<!--
+  MANUAL POST #2: HAMILTON-C3 Service Software – technician's guide (original write-up, no PDF embedded)
+  Blogger: Posts > New post > "HTML view" > paste everything below.
+
+  Post title:          HAMILTON-C3 Service Software Guide: Calibration, Tests & Tolerances
+  Labels:              Ventilators, Hamilton Medical, Service Guides
+  Permalink (custom):  hamilton-c3-service-software-calibration-guide
+  Search description:  HAMILTON-C3 ventilator service software explained: entering service mode, calibrations, component and system tests, tolerances and PM checklist.
+
+  WHY NO PDF VIEWER: the source document is a Hamilton Medical training script marked "certified service
+  engineers only" and "no part may be reproduced without written permission". Embedding it on a monetized
+  page risks copyright complaints and AdSense penalties. This post is an original summary instead.
+  Replace ca-pub-XXXXXXXXXXXXXXXX and the ad slot numbers before publishing.
+-->
+<style>
+.bmp{line-height:1.65;color:#1f2933}
+.bmp *{box-sizing:border-box}
+.bmp-box{background:#f4f8fa;border-left:4px solid #1d7a8c;border-radius:8px;padding:14px 18px;margin:16px 0}
+.bmp table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+.bmp th,.bmp td{border:1px solid #dde3e8;padding:8px 10px;text-align:left;vertical-align:top}
+.bmp th{background:#eef4f7;width:38%}
+.bmp-viewer{position:relative;width:100%;height:80vh;min-height:520px;border:1px solid #dde3e8;border-radius:10px;overflow:hidden;background:#fafafa}
+.bmp-viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bmp-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.bmp-actions a{background:#0b4f6c;color:#fff!important;text-decoration:none!important;padding:9px 16px;border-radius:8px;font-size:.95em}
+.bmp-ad{margin:26px 0;text-align:center;min-height:100px}
+.bmp-toc a{text-decoration:none}
+.bmp-warn{background:#fff7ed;border-left:4px solid #d97706;border-radius:8px;padding:12px 16px;font-size:.92em;margin:16px 0}
+</style>
+<div class="bmp">
+
+<p>The <strong>HAMILTON-C3</strong> is one of the most common ICU ventilators in our hospitals, and its built-in
+<strong>Service software</strong> is where almost all preventive maintenance and fault-finding happens. This guide
+explains, in plain language, how the service software is organised, what each calibration and test does, the
+tolerances you should expect, and the order to work in during a PM. It is a workshop companion. It does not replace the
+official HAMILTON-C3 Service Manual, which you should always follow.</p>
+
+<div class="bmp-warn"><strong>For trained biomedical / service engineers only.</strong> Never enter service mode with a
+patient connected. Calibration and repair must follow Hamilton Medical's current Service Manual and your hospital's
+procedures, and the ventilator must pass the preoperational check, alarm tests and an electrical safety test before
+it returns to clinical use.</div>
+
+<div class="bmp-box bmp-toc">
+<strong>On this page</strong><br>
+<a href="#before">1. Before you start: tools and warm-up</a><br>
+<a href="#map">2. Service software menu map</a><br>
+<a href="#info">3. Ventilator info: technical state, timers and RTC</a><br>
+<a href="#calib">4. Calibrations, in order</a><br>
+<a href="#comp">5. Component tests</a><br>
+<a href="#system">6. System tests and tolerances</a><br>
+<a href="#alarms">7. Alarm and power tests</a><br>
+<a href="#options">8. CO2, SpO2 and communication checks</a><br>
+<a href="#finish">9. Finishing the PM</a><br>
+<a href="#tips">10. Technician's tips</a>
+</div>
+
+<h2 id="before">Before you start: tools and warm-up</h2>
+<p>Have these ready on the bench before entering service mode:</p>
+<ul>
+<li>A complete adult breathing circuit with a proximal flow sensor, plus a <strong>2-litre test lung</strong> and a 7 mm ET tube</li>
+<li>A calibrated <strong>flow analyser</strong> and an external <strong>pressure gauge</strong> with a pressure connector</li>
+<li>Spare tubing, a bacteria filter, a stopper for the flow sensor, and a glass of water (for the proximal rinse-flow check)</li>
+<li>A high-pressure O<sub>2</sub> supply (2.8–6.0 bar / 41–86 psi) for the oxygen tests</li>
+<li>A USB flash drive to export the technical state, logs and instrument report</li>
+</ul>
+<p><strong>Warm the ventilator up first:</strong> run it in a ventilation mode for at least <strong>20 minutes</strong> before
+starting calibrations. Calibrating a unit that has not warmed up can give unreliable results.</p>
+<p><strong>Entering service mode:</strong> switch the unit on, then immediately press and hold the <em>100% O<sub>2</sub></em>
+and <em>Manual breath</em> keys together. Release them when the <em>Alarm silence</em> key lights up. The Service software
+main screen then appears.</p>
+
+<h2 id="map">Service software menu map</h2>
+<table>
+<tr><th>Main menu</th><td><strong>What you'll find there</strong></td></tr>
+<tr><th>Ventil. Info</th><td>Technical state (hardware and software versions, modifying and transferring component data), operating hours, service timer, blower timer, real-time clock and battery data</td></tr>
+<tr><th>Tests/Calib → Adj/Calib</th><td>Calibrations: touch screen, inspiratory valve, pressure, expiratory valve, O<sub>2</sub> cell, flow sensor; <em>Show</em> (calibration values) and <em>Default settings</em></td></tr>
+<tr><th>Tests/Calib → Comp test</th><td>Component tests: alarm system, alarm monitors 1 and 2, user interface, Pneumatics 1 and Pneumatics 2</td></tr>
+<tr><th>Tests/Calib → System test</th><td>Pressure, flow, O<sub>2</sub> mixer, tightness and alarm priority</td></tr>
+<tr><th>Sensor data</th><td>Raw sensor values, mainly for Hamilton support and guided troubleshooting (also used to read ambient pressure)</td></tr>
+<tr><th>Log/Config. files</th><td>Event log, service log, export of events and the instrument report</td></tr>
+<tr><th>SW update</th><td>Software update from USB. Always follow the release notes that come with each version.</td></tr>
+</table>
+
+<h2 id="info">Ventilator info: technical state, timers and RTC</h2>
+<ul>
+<li><strong>Technical state:</strong> the HW and SW tabs list the serial number, part numbers and revisions of each assembly.
+<strong>Update the technical state</strong> (Modify tab) every time you replace an assembly on the list, then restart the
+ventilator. Check the part number against the spare-part label or installation guide.</li>
+<li><strong>Blower replacement:</strong> entering the new blower's serial number resets the blower timer. Enter the correct
+blower hours, then save.</li>
+<li><strong>Updated automatically:</strong> battery, air and O<sub>2</sub> flow sensors, oxygen sensor and communication board.</li>
+<li><strong>Transfer tab:</strong> export the technical state to USB <strong>before replacing the mainboard</strong> or
+dismantling the unit, so serial numbers and revisions can be restored.</li>
+<li><strong>Timers:</strong> the Service timer shows operating hours and hours since the last PM. The Blower timer shows
+blower life as a percentage, which is useful for planning a blower replacement before it fails.</li>
+<li><strong>Real-time clock:</strong> correct the date and time. A green <em>Battery OK</em> means the mainboard RTC cell is fine.</li>
+</ul>
+
+<!-- AdSense in-article unit #1 -->
+<div class="bmp-ad">
+<ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<h2 id="calib">Calibrations, in order</h2>
+<table>
+<tr><th>Calibration</th><td><strong>Setup and what "pass" looks like</strong></td></tr>
+<tr><th>Touch screen</th><td>4-point calibration: touch the cross in each corner, then the test button in the centre, and apply.</td></tr>
+<tr><th>Inspiratory valve</th><td>Runs automatically, with no external setup.</td></tr>
+<tr><th>Pressure</th><td>Expiratory valve fitted, pressure connector and tubing on the patient connection, flow sensor outlet stopped, external gauge zeroed. The displayed value must match the gauge. If it doesn't, adjust the gain with the P&amp;T knob and save.</td></tr>
+<tr><th>Expiratory valve</th><td>Short tube with a filter on the outlet; runs automatically.</td></tr>
+<tr><th>O<sub>2</sub> cell</th><td>Connect high-pressure O<sub>2</sub> if available; gain calibration runs automatically.</td></tr>
+<tr><th>Flow sensor</th><td>Needs an adapter. The sensor is calibrated in one direction, then <strong>turned around</strong> when prompted.</td></tr>
+</table>
+<p>Use <em>Show</em> to compare calibration values when troubleshooting. <em>Default settings</em> resets either the flow sensor
+values or all values. If you use it, you must <strong>repeat every calibration</strong>.</p>
+
+<h2 id="comp">Component tests</h2>
+<ul>
+<li><strong>Alarm system:</strong> the speaker (check minimum and maximum volume) and the yellow and red alarm lamps, each confirmed OK / NOT OK.</li>
+<li><strong>Alarm monitor 1:</strong> alarm light and silence LED behaviour, the expiratory valve plunger moving freely, and the
+<strong>fan-failure alarm</strong>. To trigger it, remove the rear cover and fan filter and gently stop the fan by hand until the alarm
+appears, then refit everything.</li>
+<li><strong>Alarm monitor 2:</strong> triggers the watchdog (LED blinks, buzzer sounds). Reboot into service mode afterwards.</li>
+<li><strong>User interface:</strong> the P&amp;T knob encoder should show <strong>16 steps per full turn</strong>. Also test every key and the Day/Night brightness.</li>
+<li><strong>Pneumatics 1:</strong> binary valves, autozero (flow sensor sealed), blower flow (inspiratory tube off), blower pressure
+(patient outlet sealed), expiratory valve leak and pressure, inspiratory valve leak, flow control and pressure control.</li>
+<li><strong>Pneumatics 2</strong> (needs high-pressure O<sub>2</sub>): O<sub>2</sub> valve flow and leak, nebuliser valve, ambient valve,
+proximal rinse flow (both sense lines in water should bubble about equally), proximal pressure and flow, and air entry (HEPA
+filter partly covered with foil with a small hole; it should show OK three times).</li>
+</ul>
+
+<h2 id="system">System tests and tolerances</h2>
+<table>
+<tr><th>Check</th><td><strong>Expected result</strong></td></tr>
+<tr><th>Inspiratory valve flow control</th><td>Steps through 0, 3, 18 and 150 L/min. Check the <strong>18 L/min</strong> step on the external analyser: it must read <strong>16.5–19.5 L/min (±8 %)</strong>.</td></tr>
+<tr><th>System pressure (flow sensor blocked)</th><td>Pinsp 5 mbar → <strong>±1.0</strong> · 25 mbar → <strong>±1.2</strong> · 50 mbar → <strong>±2.5</strong></td></tr>
+<tr><th>System flow</th><td>Qvent set to 18 L/min, stopper removed → status OK</td></tr>
+<tr><th>O<sub>2</sub> mixer</th><td>Inspiratory flow 10 L/min; check FiO<sub>2</sub> at <strong>21 %, 90 % and 61 %</strong> → OK at each</td></tr>
+<tr><th>Tightness</th><td>Flow sensor sealed → OK</td></tr>
+<tr><th>Alarm priority</th><td>Generate high, medium and low alarms singly, then in combination. The highest priority must always win.</td></tr>
+<tr><th>O<sub>2</sub> supply pressure</th><td>2.8–6.0 bar (41–86 psi)</td></tr>
+<tr><th>Ambient pressure (Sensor data)</th><td>Within <strong>±20 mbar</strong> of a reference barometer</td></tr>
+</table>
+
+<!-- AdSense in-article unit #2 -->
+<div class="bmp-ad">
+<ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="4444444444"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<h2 id="alarms">Alarm and power tests</h2>
+<p>Restart in normal (application) mode, run the <strong>preoperational check</strong> (System → Tests &amp; calib), then set up with a
+full circuit, an ET tube and a 2 L test lung:</p>
+<table>
+<tr><th>Alarm</th><td><strong>How to provoke it → what must happen</strong></td></tr>
+<tr><th>High pressure</th><td>PCV+ mode, limit 15 cmH<sub>2</sub>O above Ppeak, squeeze the lung during inspiration → alarm, cycles to exhalation, pressure falls to PEEP</td></tr>
+<tr><th>Low minute volume</th><td>After 10 clean breaths, raise the ExpMinVol low limit above the measured value → alarm</td></tr>
+<tr><th>Low oxygen</th><td>O<sub>2</sub> at 50 % for 2 min, then disconnect the O<sub>2</sub> supply → FiO<sub>2</sub> falls and the alarm triggers. Reconnect → the alarm clears above 45 %</td></tr>
+<tr><th>Disconnection, patient side</th><td>Remove the test lung → alarm; reconnect → ventilation resumes automatically</td></tr>
+<tr><th>Loss of external power</th><td>Unplug AC → alarm, runs on battery; replug → back on AC</td></tr>
+<tr><th>Exhalation obstructed</th><td>Block the expiratory valve exhaust → pressure rises and the alarm triggers</td></tr>
+<tr><th>Apnea</th><td>SPONT mode, apnea backup off, wait for the apnea time → alarm; squeeze the lung → it resets</td></tr>
+</table>
+<p><strong>Power tests</strong> (in standby): AC → DC, DC → battery and AC → battery changeovers, each with the correct symbol and
+at least 1 minute of alarm sound. Then the <strong>power-loss buzzer test</strong>: remove the internal batteries, and the buzzer must
+sound for <strong>at least 2 minutes</strong>. It runs from the super-capacitors (gold caps) on the mainboard, so the unit must have
+been on for 20 minutes first. A buzzer that lasts less than 2 minutes means mainboard replacement.</p>
+<p><strong>Fan check:</strong> hold a sheet of paper over the fan inlet. It should be sucked against the grille, which confirms the fan
+is fitted the right way round.</p>
+
+<h2 id="options">CO<sub>2</sub>, SpO<sub>2</sub> and communication checks (if fitted)</h2>
+<ul>
+<li><strong>CO<sub>2</sub>:</strong> enable the hardware option (configuration access code from the Service Manual), let the sensor warm up for 3 min,
+calibrate, then flow <strong>5 % CO<sub>2</sub> calibration gas</strong> through the adapter on a test lung at 21 % O<sub>2</sub>. Freeze the screen and
+compare the PCO<sub>2</sub> reading with the temperature-corrected tolerance graph in the Service Manual. Keep the sensor and adapter upright.</li>
+<li><strong>SpO<sub>2</sub>:</strong> confirm the SpO<sub>2</sub> communication board in System → Info, enable the option, select the sensor type
+(Masimo or Nihon Kohden), then check that readings appear in the monitoring tab.</li>
+<li><strong>Serial interface:</strong> a laptop running Hamilton's Datalogger software, a USB–RS232 converter and a null-modem cable.
+Check that live data arrives during ventilation, or that the patient monitoring system receives it.</li>
+</ul>
+
+<h2 id="finish">Finishing the PM</h2>
+<ol>
+<li>Record the operating hours and service timer hours on your PM report.</li>
+<li><strong>Reset the service timer only after everything has passed</strong>: calibrations, all service tests, the preoperational
+check and the alarm tests. Set the alarm-limit (service interval) hours first, then reset.</li>
+<li>Export the <strong>instrument report</strong> to USB and file it with your PM documentation.</li>
+<li>Perform the <strong>electrical safety test</strong> (e.g. IEC 62353) before releasing the ventilator.</li>
+</ol>
+
+<h2 id="tips">Technician's tips</h2>
+<ul>
+<li>Export the technical state <em>and</em> the instrument report before opening the unit. It costs one minute and saves hours if the mainboard has to be replaced.</li>
+<li>If the flow sensor calibration fails, rule out the simple causes first: a cracked, wet or worn-out sensor, or a kinked or water-filled sense line. Run the rinse-flow bubble test before suspecting the ventilator.</li>
+<li>For the nebuliser valve test you can simply hold the flow sensor against the nebuliser port instead of connecting a tube. The result is the same.</li>
+<li>Watch the blower timer percentage trend from one PM to the next, and order a blower before it reaches end of life.</li>
+<li>[Add your own field experience here: faults you've seen on C3 units, typical failing parts, workshop tricks. This is what makes the page rank.]</li>
+</ul>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/search/label/Ventilators">All ventilator manuals and guides</a></li>
+<li><a href="/search/label/Hamilton%20Medical">All Hamilton Medical posts</a></li>
+<li><a href="/p/biomedical-manual-library.html">Biomedical Manual Library</a></li>
+</ul>
+
+<p style="font-size:.85em;color:#7b8794">HAMILTON-C3 is a trademark of Hamilton Medical AG. This is an independent technician's guide,
+not affiliated with or endorsed by Hamilton Medical. Official service documentation and training are available to authorised
+service engineers from Hamilton Medical.</p>
+
+</div>
