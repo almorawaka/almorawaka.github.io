@@ -1,0 +1,246 @@
+<!--
+  MANUAL POST #4: Shinva MAST pulse vacuum steam sterilizer (MAST-A / MAST-H / MAST-V) – technician's guide
+  Original write-up, NO PDF embedded: the manual carries a copyright notice forbidding copying or reproduction
+  without the manufacturer's permission.
+  Blogger: Posts > New post > "HTML view" > paste everything below.
+
+  Post title:          Shinva MAST Pulse Vacuum Sterilizer Guide: Programs, Alarm Codes & Maintenance
+  Labels:              Sterilizers, Shinva, Service Guides
+  Permalink (custom):  shinva-mast-sterilizer-alarm-codes-maintenance
+  Search description:  Shinva MAST-A, MAST-H, MAST-V steam sterilizer guide: P01–P18 programs, utility specs, alarm codes, leak test limits and PM schedule.
+
+  Replace ca-pub-XXXXXXXXXXXXXXXX and the two ad slot numbers before publishing.
+-->
+<style>
+.bmp{line-height:1.65;color:#1f2933}
+.bmp *{box-sizing:border-box}
+.bmp-box{background:#f4f8fa;border-left:4px solid #1d7a8c;border-radius:8px;padding:14px 18px;margin:16px 0}
+.bmp table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+.bmp th,.bmp td{border:1px solid #dde3e8;padding:8px 10px;text-align:left;vertical-align:top}
+.bmp th{background:#eef4f7;width:38%}
+.bmp-viewer{position:relative;width:100%;height:80vh;min-height:520px;border:1px solid #dde3e8;border-radius:10px;overflow:hidden;background:#fafafa}
+.bmp-viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bmp-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.bmp-actions a{background:#0b4f6c;color:#fff!important;text-decoration:none!important;padding:9px 16px;border-radius:8px;font-size:.95em}
+.bmp-ad{margin:26px 0;text-align:center;min-height:100px}
+.bmp-toc a{text-decoration:none}
+.bmp-warn{background:#fff7ed;border-left:4px solid #d97706;border-radius:8px;padding:12px 16px;font-size:.92em;margin:16px 0}
+</style>
+<div class="bmp">
+
+<p>Shinva's <strong>MAST series pulse vacuum steam sterilizers</strong> (MAST-A, MAST-H and MAST-V) are large CSSD autoclaves.
+Many hospitals have them, from 140-litre single-door units to 2,000-litre pass-through machines. This guide brings together what
+biomedical engineers and CSSD staff need day to day: <strong>utility requirements, the P01–P18 programs, acceptance limits, alarm
+codes with what to check, and the full maintenance schedule</strong>. It is an independent summary written for technicians. It doesn't
+replace the Shinva Operation &amp; Service Manual or Shinva's after-sales service.</p>
+
+<div class="bmp-warn"><strong>Safety first:</strong> these are pressure vessels with steam at 134 °C. Only trained, authorised people should
+service them. Isolate power, steam, water and air, and let the chamber, jacket and boiler cool and depressurise fully before opening
+anything. Before anyone enters a large chamber, switch off the key switch and keep the key with the person inside. Never open a door
+unless chamber pressure is zero.</div>
+
+<div class="bmp-box bmp-toc">
+<strong>On this page</strong><br>
+<a href="#models">1. MAST-A vs MAST-H vs MAST-V</a><br>
+<a href="#utilities">2. Utility requirements (power, water, steam, air)</a><br>
+<a href="#programs">3. Programs P01–P32</a><br>
+<a href="#daily">4. Daily start-up routine and loading rules</a><br>
+<a href="#limits">5. Acceptance limits: leak test, B&amp;D, temperatures</a><br>
+<a href="#alarms">6. Alarm codes and what to check</a><br>
+<a href="#pm">7. Preventive maintenance schedule</a><br>
+<a href="#procedures">8. Key maintenance procedures</a><br>
+<a href="#verify">9. Tests to run after a repair</a><br>
+<a href="#tips">10. Technician's tips</a>
+</div>
+
+<h2 id="models">MAST-A vs MAST-H vs MAST-V</h2>
+<table>
+<tr><th>Model</th><td><strong>Door type and range</strong></td></tr>
+<tr><th>MAST-A</th><td>Motor-driven vertical lift door (gear motor, chain and lead screw, two travel switches). Sizes MAST-A-140 to MAST-A-2000. Built-in thermal printer.</td></tr>
+<tr><th>MAST-H</th><td>Motor-driven horizontal sliding door (gear motor and timing belt). MAST-H-1200 / 1500 / 2000. Records to a monitoring PC and external printer instead of a built-in printer.</td></tr>
+<tr><th>MAST-V</th><td>Pneumatic vertical sliding door (air cylinder, plus a locking cylinder that holds the door if air pressure drops). MAST-V-280 to MAST-V-910. Built-in thermal printer.</td></tr>
+</table>
+<p>All models come in single or double-door (pass-through) versions, and with <strong>electric heating</strong> (built-in steam generator,
+roughly 24–100 kVA depending on size) or <strong>external hospital steam</strong> (2.5–5 kVA). The door seals with a silicone gasket that
+compressed air pushes out of its groove; the vacuum pump pulls it back before the door opens. A PLC with a colour touch screen runs
+<strong>32 programs</strong> and has <strong>5 access levels</strong>: Operator, Supervisor and Technician for hospital staff, and Engineer
+and Manufacturer reserved for Shinva service.</p>
+
+<h2 id="utilities">Utility requirements</h2>
+<table>
+<tr><th>Power</th><td>380 V ±38 V, 50 Hz ±1 Hz, 3-phase 5-wire (L1 yellow, L2 green, L3 red, N blue, PE yellow-green), dedicated isolator with a circuit breaker and overcurrent protection near the machine, at least 10 % spare capacity</td></tr>
+<tr><th>Cooling water</th><td>0.15–0.3 MPa (fluctuation &lt; 10 %), <strong>5–20 °C</strong>, hardness &lt; 2 mmol/L. Warm water reduces vacuum performance.</td></tr>
+<tr><th>Boiler feed water (electric units)</th><td>Pure water, conductivity ≤ 5 µS/cm</td></tr>
+<tr><th>External steam</th><td>0.3–0.5 MPa (fluctuation &lt; 10 %), dryness ≥ 95 %, non-condensable gas ≤ 3.5 %, superheat &lt; 25 °C, condensate quality to WS 310.1 (e.g. conductivity ≤ 3 µS/cm, chloride ≤ 0.1 mg/L, pH 5–7)</td></tr>
+<tr><th>Compressed air</th><td>0.5–0.7 MPa, dry and oil-free. Low air pressure means the pneumatic valves don't open and the door won't seal.</td></tr>
+<tr><th>Environment</th><td>5–40 °C, ≤ 85 % RH, 70–106 kPa, ventilated. Noise ≤ 85 dB(A).</td></tr>
+<tr><th>Gauges (normal range)</th><td>Chamber −0.098 to 0.23 MPa · jacket −0.098 to 0.28 MPa</td></tr>
+<tr><th>Installation</th><td>Chamber floor level within ±1 mm, so water drains to the outlet. Stainless (not carbon steel) steam, water and air lines. Steam lines insulated ≥ 30 mm.</td></tr>
+</table>
+
+<!-- AdSense in-article unit #1 -->
+<div class="bmp-ad">
+<ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<h2 id="programs">Programs P01–P32 (factory defaults)</h2>
+<table>
+<tr><th>Program</th><td><strong>Temp · hold time · drying · use</strong></td></tr>
+<tr><th>P01 Warm-up</th><td>134 °C · 0 min · 3 min. Empty chamber, first cycle of the day, clears non-condensable gas from the steam line. <em>Not</em> a sterilization cycle.</td></tr>
+<tr><th>P02 B&amp;D test</th><td>134 °C · 3.5 min · 4 min. Daily air-removal test with a Bowie-Dick pack or device</td></tr>
+<tr><th>P03 Fabric</th><td>134 °C · 5 min · 10 min. Textile packs ≤ 5 kg</td></tr>
+<tr><th>P04 Instrument</th><td>134 °C · 5 min · 15 min. Instrument sets and containers ≤ 7 kg</td></tr>
+<tr><th>P05 Thermo</th><td>121 °C · 20 min · 15 min. Items rated only to 121 °C, ≤ 7 kg</td></tr>
+<tr><th>P06 Flash</th><td>134 °C · 4 min · 1 min. <strong>Emergency use only</strong> for unwrapped instruments: use within 4 hours, don't store, never for prion-risk items</td></tr>
+<tr><th>P07 Orthopaedic</th><td>134 °C · 6 min · 15 min vacuum + 10 min pulse dry. Heavy sets 7–14 kg</td></tr>
+<tr><th>P08 Leak test</th><td>Pulls down to −93 kPa, waits 5 min, then measures for 10 min. Limit 0.13 kPa/min (1.3 mbar/min)</td></tr>
+<tr><th>P09 Prion</th><td>134 °C · 30 min · 15 min</td></tr>
+<tr><th>P10 Lumen</th><td>134 °C · 7 min · 15 + 5 min. Lumens ≥ 2 mm ID and length ≤ 1500 × ID</td></tr>
+<tr><th>P11 Heavy load</th><td>134 °C · 6 min · 15 + 10 min. Loads filling ≥ 90 % of the chamber</td></tr>
+<tr><th>P12 Small load</th><td>134 °C · 5 min · 8 min. Loads &lt; 10 % of chamber volume</td></tr>
+<tr><th>P13 Exposed liquid</th><td>121 °C, no vacuum. Vented, borosilicate bottles ≤ 500 mL only; never sealed bottles. (The manual gives 30 min in its summary table but 20 min in the detailed defaults.)</td></tr>
+<tr><th>P14 Gravity</th><td>121 °C · 20 min, downward displacement with no vacuum. Not for lumened items.</td></tr>
+<tr><th>P15 Positive pulse</th><td>134 °C · 7 min · 10 min. Positive-pressure pulsing only (8 pulses)</td></tr>
+<tr><th>P16 Dry</th><td>Extra drying cycle for wet loads</td></tr>
+<tr><th>P17 PCD test · P18 A/D test</th><td>Process challenge device test · air-detector self-test (needs the A/D hardware option)</td></tr>
+<tr><th>P19–P32</th><td>Custom 1–14</td></tr>
+</table>
+<p>The controller keeps the chamber between the set temperature and set +3 °C during the hold. Only Supervisor level and above can
+edit basic program parameters. Any change must be validated, including biological indicators, before the program goes back into use.</p>
+
+<h2 id="daily">Daily start-up routine and loading rules</h2>
+<ol>
+<li><strong>Pre-checks:</strong> gauges read zero, the printer has paper, the door gasket is flat and undamaged, the chamber drain is clear, and there are no steam leaks.</li>
+<li><strong>Utilities on:</strong> compressed air (0.5–0.7 MPa), then water (0.15–0.3 MPa), then steam (0.3–0.5 MPa). Open the steam bypass for 3 minutes or more to drain condensate. Power on with the key switch.</li>
+<li><strong>Warm-up (P01)</strong> once jacket pressure is steady at about 0.2 MPa.</li>
+<li><strong>B&amp;D test (P02)</strong>, empty chamber. Don't sterilize until it passes.</li>
+<li><strong>Load and run:</strong> check the program and parameters before Quick Start. The button colour shows whether start conditions are met.</li>
+<li><strong>Unload</strong> from the clean side; let loads cool for <strong>more than 30 minutes</strong> before handling. Check the printout for every load.</li>
+<li><strong>Shutdown:</strong> key switch off, then the isolator; close the water, air and steam valves; drain the steam generator every day (electric units).</li>
+</ol>
+<p><strong>Loading:</strong> leave gaps between packs and keep them off the chamber walls and door. Put textiles on top, standing on edge,
+and metal on the bottom. Lay instrument sets and rigid containers flat. Tilt bowls and basins, and put paper or paper-plastic pouches
+on their edge. Maximum pack size is 30 × 30 × 50 cm. <strong>Never</strong> process sealed bottled liquids, oils (paraffin, Vaseline),
+powders, flexible endoscopes, fibre-optic cables or electronic instruments. Never oil the trolley casters; the oil gets into the
+chamber.</p>
+
+<h2 id="limits">Acceptance limits: leak test, B&amp;D and temperatures</h2>
+<table>
+<tr><th>Leak test</th><td>≤ 0.13 kPa/min. Weekly, and after any repair to the chamber, vacuum system or door</td></tr>
+<tr><th>Commissioning</th><td>Leak test, then <strong>3 consecutive passing B&amp;D tests</strong> and <strong>3 passing biological tests</strong> on an empty chamber before first use</td></tr>
+<tr><th>Hold time</th><td>At least 15 min at 121 °C, 10 min at 126 °C, 3 min at 134 °C</td></tr>
+<tr><th>Temperature band</th><td>Set temperature to set +3 °C during the hold; all points within 2 °C of each other</td></tr>
+<tr><th>Equalization time</th><td>≤ 15 s for chambers up to 800 L; ≤ 30 s above that</td></tr>
+<tr><th>Saturated-steam pressure check</th><td>121 °C → 102.8–122.9 kPa · 132 °C → 184.4–210.7 kPa · 134 °C → 201.7–229.3 kPa</td></tr>
+<tr><th>Chamber vs recorder</th><td>Tc and the recorded temperature Tr should differ by no more than 1 °C during sterilization</td></tr>
+<tr><th>Biological monitoring</th><td>At least weekly; also for each implant load, flash cycles and new packaging. If one fails, recall everything processed since the last pass, fix the cause, and get 3 consecutive passes.</td></tr>
+<tr><th>Annual</th><td>Independent temperature and pressure validation; calibrate all gauges, the safety valves and sensors according to pressure-vessel rules</td></tr>
+</table>
+
+<!-- AdSense in-article unit #2 -->
+<div class="bmp-ad">
+<ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="4444444444"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<h2 id="alarms">Alarm codes and what to check</h2>
+<p>Codes that <strong>abort the cycle</strong> (the load must be treated as not sterile and reprocessed):</p>
+<table>
+<tr><th>Code · alarm</th><td><strong>Cause → what to check</strong></td></tr>
+<tr><th>[066] Door close signal lost</th><td>Door-closed signal dropped during the cycle → door mechanism and door-closed switch</td></tr>
+<tr><th>[067] Seal groove pressure low</th><td>Gasket air pressure too low → compressed-air supply, air filter, gasket and groove</td></tr>
+<tr><th>[068] Chamber temp Tc too high</th><td>Chamber temperature sensor, chamber pressure sensor, steam quality (superheat)</td></tr>
+<tr><th>[069] Chamber pressure Pc too high</th><td>Pressure transmitter, door seal, exhaust path</td></tr>
+<tr><th>[070] Tc and Pc don't match</th><td>Air or non-condensable gas in the chamber (steam quality, leaks, door seal), or a drifting sensor</td></tr>
+<tr><th>[071] Tc and record temp Tr differ</th><td>Control and recording temperature probes (PT100) and their wiring</td></tr>
+<tr><th>[072] Vacuum overtime</th><td>Vacuum pump, cooling water pressure and temperature, compressed air, chamber or door leaks. Run the leak test.</td></tr>
+<tr><th>[073] Charge (steam inlet) overtime</th><td>Steam supply pressure, compressed air to the inlet valve</td></tr>
+<tr><th>[077] Low water level in boiler · [078] Boiler level signal error</th><td>Water supply, feed pump, level probes or float (descale them). Electric units only.</td></tr>
+<tr><th>[085] Power off overtime</th><td>Power failed for too long mid-cycle → restore the supply, reprocess the load</td></tr>
+<tr><th>[088] Tc drop in sterilize · [089] Pc drop in sterilize</th><td>Steam supply and quality, door seal, temperature and pressure sensors</td></tr>
+<tr><th>[090] Supply water temp too high · [091] Drain water temp too high</th><td>Cooling water pressure, inlet valve, tank temperature probe</td></tr>
+</table>
+<p>Other common alarms:</p>
+<table>
+<tr><th>[002] / [003] Door open / close overtime</th><td>Door drive, travel switches, belt (MAST-H), motor</td></tr>
+<tr><th>[016] / [017] Door barrier</th><td>Something blocking the door → remove it, then check the obstacle switch</td></tr>
+<tr><th>[018] / [019] Door motor overload</th><td>Door drive binding, needs lubrication, motor protector</td></tr>
+<tr><th>[033] Tc error · [041] Pc error</th><td>Faulty or disconnected temperature or pressure sensor</td></tr>
+<tr><th>[083] Vacuum pump overload</th><td>No or low sealing water, a heavily scaled pump (descale it), then reset the motor protection breaker</td></tr>
+<tr><th>[087] Water pump overload</th><td>Pump seized or dry-running, overload element</td></tr>
+<tr><th>[109] Parameter lost, replace controller battery</th><td>The PLC backup cell is flat → replacement and reconfiguration by Shinva service</td></tr>
+<tr><th>[113] Other door not closed</th><td>Close the opposite door first. Both doors can never be open together.</td></tr>
+<tr><th>[114] Cycle running, cannot open door</th><td>Wait for the end of the cycle</td></tr>
+<tr><th>[115] / [116] Positive / negative pressure in chamber</th><td>The chamber isn't at atmospheric pressure (the door is locked outside about ±10 kPa) → wait for it to equalise, then check the pressure transmitter</td></tr>
+<tr><th>[117] Chamber too hot to open</th><td>Let it cool, or check the temperature sensor</td></tr>
+<tr><th>[118] Sterilize failure, cannot open unload door</th><td>In isolation mode the clean-side door stays locked after a failed cycle, so the load can't be released. It has to be reprocessed.</td></tr>
+<tr><th>[122] Door close failure, cannot start</th><td>Door not fully closed or sealed → check its position and the travel switch</td></tr>
+<tr><th>[125] Emergency stop</th><td>Release the E-stop and acknowledge the alarm</td></tr>
+<tr><th>[140] Boiler over-temperature</th><td>Dry-burn protection tripped → water level, feed pump, level probe</td></tr>
+</table>
+<p><strong>Door won't open (gasket not released):</strong> use <em>Door operation → Load/Unload door release</em>, then push the door to see if
+there's a gap. If there isn't, the gasket hasn't been pulled back. Check for suction at the seal-groove copper line. Suction there usually
+means a leaking gasket. Forcing the door open with the chamber evacuated needs an engineer-level manual valve sequence, so call Shinva
+service. Never try it with any pressure in the chamber.</p>
+
+<h2 id="pm">Preventive maintenance schedule (minimum)</h2>
+<table>
+<tr><th>Daily (operator)</th><td>Clean the chamber, rails and bottom strainer (pure water only, never acid or rust remover); clean the trolley and outer panels; check print records; check pipes for leaks; drain the boiler (electric units); check that Tc and Pc agree</td></tr>
+<tr><th>Weekly</th><td>Leak test; clean the door gasket and groove; drain the compressed-air filter; check utility pressures; check the PC network socket</td></tr>
+<tr><th>Monthly</th><td>Clean all line strainers (steam, water, air, float valve); check trolley and rail alignment and bolts; check the printer (hold the test key 3 s); clean the plant room. MAST-A: lubricate the door drive with MoS<sub>2</sub> grease.</td></tr>
+<tr><th>Quarterly</th><td>Tighten mains L/N/PE and heater/vacuum-pump terminals; check terminal sleeves for heat damage; descale boiler level probes and gauge glass; descale the boiler drum and heaters; dust out the electrical panel</td></tr>
+<tr><th>Every 6 months</th><td>Test the dry-burn cut-out; check the safety valve, heaters and wiring; check door switches, obstacle protection and hinges; check boiler pressure limits; clean steam traps; check non-return valves; check door motor mounting; clean the vacuum pump inlet and cavitation port; review the alarm log; check PT100s and the transmitter; descale the vacuum pump; clean water tanks and the heat exchanger; check drains</td></tr>
+<tr><th>Yearly</th><td>Check the pressure interlock and both E-stops; grounding ≤ 0.1 Ω; boiler low-level switch; insulation; rail level; steam baffle; flow restrictors; metal bellows; all valves and the valve island; key switch; clock; <strong>replace the door gasket, air filter element, clamp gaskets and boiler gauge-glass gasket</strong>; independent T/P validation; clean the print head; touch-screen calibration</td></tr>
+<tr><th>Every 2 years</th><td>Replace the sliding-door timing belt (MAST-H) and the PLC battery (CR2032); vacuum pump overhaul (bearings, seals, impeller, valve plates)</td></tr>
+<tr><th>Every 4 years</th><td>Replace the boiler heater contactors (electric units). Worn contactors can weld shut and burn out the heaters.</td></tr>
+</table>
+<p>Spare-part intervals in the manual: door gasket cleaned weekly and replaced every year on sliding doors or every <strong>8 months on motor
+doors</strong>; vacuum pump checked quarterly; angle-seat valves, water pump, temperature probes, reducing valve, air filter, travel
+switches, door motor, pressure switch, solenoids and heaters reviewed every year.</p>
+
+<h2 id="procedures">Key maintenance procedures</h2>
+<ul>
+<li><strong>Vacuum pump descaling:</strong> power off, drain the pump, fill it with 10 % acetic acid (or an equivalent descaler) and leave it at least 30 minutes, turning the fan by hand. Drain, rinse, then run the vacuum system for 1 minute to flush. Wear gloves and goggles.</li>
+<li><strong>Plate heat exchanger:</strong> back-flush with a weak acid (for example about 5 % oxalic acid) at 1.5–2 times normal flow for about 30 minutes, or soak for 60 minutes, then flush thoroughly with water.</li>
+<li><strong>Boiler heaters:</strong> drain the drum below 0.1 MPa, let it cool, remove the heater bank, soak it in oxalic acid solution, rinse and refit.</li>
+<li><strong>Dry-burn protection test:</strong> lower the over-temperature controller's set point to 130 °C and let the boiler heat up. The <em>[140] boiler over-temperature</em> alarm must appear. Then set it back to 150 °C.</li>
+<li><strong>Door gasket fitting:</strong> blow the old gasket out with <em>Door operation → gasket discharge</em>. Mark the new gasket at its halfway points, centre the marks on the curved ends of the groove, fix the corners, spread any slack evenly along the straight runs, press it in, then use <em>gasket suction</em> to seat it.</li>
+<li><strong>Terminal torques:</strong> motor protectors and contactors 1 N·m (PZ2); 5SY/5SL breakers 2.5 N·m; 3VT8 breakers 10 N·m. Loose terminals overheat and can start fires.</li>
+<li><strong>Touch-screen calibration:</strong> hold the lower centre of the screen while powering it up, release when prompted, then touch the centre and the four corners and save.</li>
+<li><strong>One month after installation:</strong> clean every strainer, trap and flow restrictor. New pipework sheds debris that causes leaks and alarms.</li>
+</ul>
+
+<h2 id="verify">Tests to run after a repair</h2>
+<table>
+<tr><th>Part repaired or replaced</th><td><strong>Leak test · B&amp;D · biological</strong></td></tr>
+<tr><th>Chamber or jacket weld repair; vacuum pump; chamber pneumatic valves; chamber T/P sensors; aseptic air-return valves; chamber steam valves</th><td>1 · 3 · 3</td></tr>
+<tr><th>Program memory lost, PLC battery or I/O modules</th><td>— · 3 · 3</td></tr>
+<tr><th>Door gasket; jacket valves; heat exchanger or condenser; chamber pipe leaks; chamber gauge</th><td>1 · 1 · —</td></tr>
+<tr><th>New boiler or steam source; main steam pipe</th><td>— · 3 · 3</td></tr>
+<tr><th>Door interlock, travel switches, door motor</th><td>Functional checks: repeated open/close cycles, and confirm the door can't open while a cycle is running</td></tr>
+</table>
+
+<h2 id="tips">Technician's tips</h2>
+<ul>
+<li><strong>Failed B&amp;D first thing in the morning?</strong> Check whether the warm-up cycle actually ran and whether the steam line was drained. The manual names non-condensable gas left in the steam line at start-up as one of the main causes of failed B&amp;D tests.</li>
+<li><strong>Vacuum alarms in hot weather:</strong> check the cooling water. The manual warns that water warmer than 20 °C reduces vacuum performance. A scaled vacuum pump has the same effect.</li>
+<li><strong>A noisy vacuum pump:</strong> the manual lists three causes: no sealing water, reversed rotation (swap two phases), and scale.</li>
+<li><strong>Wet packs:</strong> check steam dryness, trap operation, how the load is arranged and whether the drain strainer is blocked before changing any drying times.</li>
+<li>Chloride-containing loads corrode stainless steel. Rinse the chamber with clean water every day if you process them.</li>
+<li>The manual advises no more than about 8 cycles a day of continuous operation.</li>
+<li>[Add your own field experience here: faults you've fixed on MAST units, parts that fail often, local supply issues.]</li>
+</ul>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/search/label/Sterilizers">All sterilizer and autoclave posts</a></li>
+<li><a href="/search/label/Shinva">All Shinva posts</a></li>
+<li><a href="/p/biomedical-manual-library.html">Biomedical Manual Library</a></li>
+</ul>
+
+<p style="font-size:.85em;color:#7b8794">Shinva and MAST are names of Shinva Medical Instrument Co., Ltd. This is an independent technician's
+guide, not affiliated with or endorsed by Shinva. Always follow the manufacturer's current manual, local pressure-vessel regulations and
+your hospital's sterilization policy.</p>
+
+</div>
