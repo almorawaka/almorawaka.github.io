@@ -1,0 +1,226 @@
+<!--
+  UPDATED POST: End-tidal carbon dioxide (ETCO2) – capnography and mainstream sensor guide (rewrite of the 2023 post)
+  Blogger: open the published post > Edit > "HTML view" > select all > paste everything below > Update.
+  NOTE: {{SPEC_IMG_1}} and {{SPEC_IMG_2}} stand for the two specification-table images already in the live post
+  (pasted-in images stored inside the post). They were kept unchanged when this version was published through the API.
+
+  Post title:          ETCO2 & Capnography Explained: Mainstream Sensor Guide
+  Labels:              Patient Monitors, Capnography, Preventive maintenance
+  Permalink:           2023/03/end-tidal-carbon-dioxide-etco2.html   (already live: keep it)
+  Search description:  ETCO2 and capnography explained: sidestream vs mainstream, how an NDIR CO2 sensor works, zeroing, the 5% gas accuracy check, faults and PM.
+  Ads: none placed manually. AdSense Auto ads (already on for the blog) fills the page.
+-->
+<style>
+.bmp{line-height:1.65;color:#1f2933}
+.bmp *{box-sizing:border-box}
+.bmp-box{background:#f4f8fa;border-left:4px solid #1d7a8c;border-radius:8px;padding:14px 18px;margin:16px 0}
+.bmp table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+.bmp th,.bmp td{border:1px solid #dde3e8;padding:8px 10px;text-align:left;vertical-align:top}
+.bmp th{background:#eef4f7}
+.bmp td{background:#fff}
+.bmp-toc a{text-decoration:none}
+.bmp-warn{background:#fff7ed;border-left:4px solid #d97706;border-radius:8px;padding:12px 16px;font-size:.92em;margin:16px 0}
+.bmp-fig{text-align:center;margin:18px 0}
+.bmp-fig img{max-width:100%;height:auto;border-radius:6px}
+.bmp-fig figcaption{font-size:.88em;color:#52606d;margin-top:6px}
+.bmp-video{position:relative;width:100%;max-width:640px;aspect-ratio:16/9;margin:16px auto}
+.bmp-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
+</style>
+<div class="bmp">
+
+<p><strong>End-tidal carbon dioxide (ETCO<sub>2</sub>)</strong> is the CO<sub>2</sub> level at the end of each exhaled breath. It is
+one of the most useful numbers on a patient monitor: it tells the clinical team, breath by breath, whether a patient is
+breathing, whether an endotracheal tube is in the trachea, and how well CPR is working. This article explains how ETCO<sub>2</sub>
+is measured, the difference between sidestream and mainstream capnography, how to read a capnogram, and, for biomedical
+technicians, how a mainstream CO<sub>2</sub> sensor works inside, how to zero it, how to check its accuracy and how to fix common faults.</p>
+
+<div class="bmp-box bmp-toc">
+<strong>On this page</strong><br>
+<a href="#why">1. Why ETCO2 is monitored</a><br>
+<a href="#how">2. Capnography vs blood gas analysis</a><br>
+<a href="#capnogram">3. Reading a capnogram</a><br>
+<a href="#side-main">4. Sidestream vs mainstream capnography</a><br>
+<a href="#inside">5. Inside a mainstream ETCO2 sensor (teardown video)</a><br>
+<a href="#setup">6. Setting up a mainstream sensor</a><br>
+<a href="#zero">7. Zeroing the sensor</a><br>
+<a href="#accuracy">8. Yearly accuracy check with 5% CO2 gas</a><br>
+<a href="#cleaning">9. Cleaning and airway adapters</a><br>
+<a href="#faults">10. Troubleshooting</a><br>
+<a href="#pm">11. PM checklist</a><br>
+<a href="#specs">12. Sensor specifications</a>
+</div>
+
+<h2 id="why">Why ETCO<sub>2</sub> is monitored</h2>
+<ul>
+<li><strong>Breathing status:</strong> ETCO<sub>2</sub> changes within one breath when ventilation changes, so it picks up apnoea, airway
+obstruction and respiratory distress much faster than SpO<sub>2</sub>.</li>
+<li><strong>Tube placement and ventilation:</strong> a steady waveform confirms an endotracheal tube is in the airway, and the value shows
+whether a ventilated patient is getting adequate ventilation.</li>
+<li><strong>CPR quality:</strong> during resuscitation, ETCO<sub>2</sub> reflects the blood flow that chest compressions produce. A sudden rise
+is often the first sign of return of spontaneous circulation.</li>
+<li><strong>Sedation safety:</strong> sedatives and opioids depress breathing. Capnography detects this early, before oxygen saturation falls.</li>
+<li><strong>Ventilation–perfusion mismatch:</strong> a falling ETCO<sub>2</sub> with unchanged ventilation can point to reduced lung blood flow,
+for example a pulmonary embolism or low cardiac output.</li>
+</ul>
+<p>In a healthy adult, ETCO<sub>2</sub> is normally <strong>35–45 mmHg</strong> (about 4.7–6.0 kPa), usually a few mmHg below the arterial PaCO<sub>2</sub>.</p>
+
+<div class="bmp-fig"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpT-0lksu6MY_gRDUbj3cqBXldPPEtpjOJ2xWs6lnJA1CYjvQzp-fxrD589eTXq4lOUsHXQjI583KORc15qi6qz_gVPd-IzovDM3e5NtRnvDP2Kh8T-Zd4UJQYsq3xS1F2ScS7KuCKSyYCi3OJbJQ45V_McMypa1T7zPjSSCPOYpweMYVsOHqPsevW/s982/Capnography%20Graphs.png"><img alt="Capnography waveforms" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpT-0lksu6MY_gRDUbj3cqBXldPPEtpjOJ2xWs6lnJA1CYjvQzp-fxrD589eTXq4lOUsHXQjI583KORc15qi6qz_gVPd-IzovDM3e5NtRnvDP2Kh8T-Zd4UJQYsq3xS1F2ScS7KuCKSyYCi3OJbJQ45V_McMypa1T7zPjSSCPOYpweMYVsOHqPsevW/w640-h576/Capnography%20Graphs.png" width="640"></a><figcaption>Capnography waveforms</figcaption></div>
+
+<h2 id="how">Capnography vs blood gas analysis</h2>
+<table>
+<thead><tr><th>&nbsp;</th><th>Capnography</th><th>Arterial blood gas</th></tr></thead>
+<tr><th>What it measures</th><td>CO<sub>2</sub> in exhaled breath (ETCO<sub>2</sub>), plus a waveform and respiratory rate</td><td>Partial pressure of CO<sub>2</sub> in arterial blood (PaCO<sub>2</sub>), plus pH, O<sub>2</sub> and more</td></tr>
+<tr><th>Invasive?</th><td>No: nasal cannula, mask or airway adapter</td><td>Yes: arterial puncture or arterial line</td></tr>
+<tr><th>Continuous?</th><td>Yes, breath by breath</td><td>No, a single sample each time</td></tr>
+<tr><th>Best for</th><td>Real-time monitoring, tube confirmation, CPR, sedation</td><td>Detailed acid–base and gas-exchange assessment</td></tr>
+</table>
+<p>The two work together. A blood gas is often used to check how closely the monitor's ETCO<sub>2</sub> follows the patient's actual PaCO<sub>2</sub>.</p>
+
+<div class="bmp-fig"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi62NkWAy2LtQu1QPZfdidKGI1eXqrT0dhCPiT3SyiE6gjFcHng2LiEAXPiK8H3UQCCEj1ZM0Wkx4I3LxG1dN8l-xpZxZFIpKxM71F1IF2q4mk2kDmpyxoT4oPv8wcs7cyIIgTR2rM7d9vs4RVb3VLw55cxUD-Px5eiBIDhtSd1chyZJUygNAu3sXDx/s878/Capnography%20Graph%20.png"><img alt="Capnography graph" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi62NkWAy2LtQu1QPZfdidKGI1eXqrT0dhCPiT3SyiE6gjFcHng2LiEAXPiK8H3UQCCEj1ZM0Wkx4I3LxG1dN8l-xpZxZFIpKxM71F1IF2q4mk2kDmpyxoT4oPv8wcs7cyIIgTR2rM7d9vs4RVb3VLw55cxUD-Px5eiBIDhtSd1chyZJUygNAu3sXDx/w640-h640/Capnography%20Graph%20.png" width="560"></a><figcaption>A capnography graph</figcaption></div>
+
+<div class="bmp-fig"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipxW_hjhiZ5XvqnsHNnqF37XVYvxAuA4-e_ruLZ-Aoi6IpMvKPbf0kKNtm_qcXxutB1ektnPR3jm8ZFoVaq4yRAinN-zC3p_5NxgRo6IHXRpFsI5XRReMSK0u33_K4F3rru99jRSVqOXUacAO6IDKTyFAYQEQCEsFKzhB1FhlURHX5KhvyTiy50QZI/s500/image01038.jpeg"><img alt="ETCO2 monitoring" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipxW_hjhiZ5XvqnsHNnqF37XVYvxAuA4-e_ruLZ-Aoi6IpMvKPbf0kKNtm_qcXxutB1ektnPR3jm8ZFoVaq4yRAinN-zC3p_5NxgRo6IHXRpFsI5XRReMSK0u33_K4F3rru99jRSVqOXUacAO6IDKTyFAYQEQCEsFKzhB1FhlURHX5KhvyTiy50QZI/s320/image01038.jpeg" width="320"></a></div>
+
+<div class="bmp-fig"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKJ7c8d6v0vVNxR94KjHqaQiDh3Tu9o_E44C0_-xByeS-CSstVbxxcG15iWrmehZCUxzt9HLbLbYB74ghfRSV5fWB9498ZOMkjLOjkoHAXKaXlCY2fI2YNlPc132Fhc6Nhzox7NGUmFcw51SR5Ix3bfjVTZ3mLX0ofScTqmbt6xcQGn5gomGOX53Ts/s2560/030038-030038-1-scaled.jpg"><img alt="Blood gas analysis" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKJ7c8d6v0vVNxR94KjHqaQiDh3Tu9o_E44C0_-xByeS-CSstVbxxcG15iWrmehZCUxzt9HLbLbYB74ghfRSV5fWB9498ZOMkjLOjkoHAXKaXlCY2fI2YNlPc132Fhc6Nhzox7NGUmFcw51SR5Ix3bfjVTZ3mLX0ofScTqmbt6xcQGn5gomGOX53Ts/w320-h239/030038-030038-1-scaled.jpg" width="320"></a></div>
+
+<h2 id="capnogram">Reading a capnogram</h2>
+<p>A normal capnogram has four parts, repeated with every breath:</p>
+<ol>
+<li><strong>Baseline (inspiration and early exhalation):</strong> close to zero, because the first gas out is dead-space air from the tubing and upper airway.</li>
+<li><strong>Expiratory upstroke:</strong> a steep rise as alveolar gas mixes in.</li>
+<li><strong>Alveolar plateau:</strong> a flat or slightly rising section. The value at its very end is the <strong>ETCO<sub>2</sub></strong>.</li>
+<li><strong>Inspiratory downstroke:</strong> a sharp fall back to baseline as fresh gas is breathed in.</li>
+</ol>
+<table>
+<thead><tr><th>What you see</th><th>Common causes</th></tr></thead>
+<tr><td>Sudden drop to zero</td><td>Disconnection, extubation, oesophageal tube, blocked sample line, or a sensor problem</td></tr>
+<tr><td>Gradual fall</td><td>Hyperventilation, falling cardiac output, cooling</td></tr>
+<tr><td>Gradual rise</td><td>Hypoventilation, fever, increased CO<sub>2</sub> production</td></tr>
+<tr><td>"Shark-fin" sloping upstroke</td><td>Bronchospasm, COPD, a partly blocked tube</td></tr>
+<tr><td>Baseline doesn't return to zero</td><td>Rebreathing (exhausted CO<sub>2</sub> absorber, faulty valve), or a sensor that needs zeroing</td></tr>
+<tr><td>Notch ("cleft") in the plateau</td><td>The patient starting to breathe against the ventilator</td></tr>
+</table>
+
+<h2 id="side-main">Sidestream vs mainstream capnography</h2>
+<p><strong>Sidestream:</strong> a thin sample line, connected to a nasal cannula, mask or airway T-piece, continuously draws a small flow of
+breath back to a CO<sub>2</sub> bench inside the monitor or module. It suits non-intubated patients and those on nasal or mask
+oxygen. It needs a water trap or filter, and the sample line can block.</p>
+<div class="bmp-fig"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzbmKRJJ7bv-H94SgBmP5UcMkP0InU686lXcK44s7JV7QTjsJtgLbJVkIvE2177F_WwXfoHP1geqleFdhDCxOkrRWt0OjZzkreTNkVgDQ_ImvY8T1e3N6xFuFNNqJm8xkN91rD-UGjm-0AAexyjLIsrCKcY1htXxzCNxdDucATaXo5qnvMvsTrAshZ/s492/Sidestream%20Capnography.png"><img alt="Sidestream capnography" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzbmKRJJ7bv-H94SgBmP5UcMkP0InU686lXcK44s7JV7QTjsJtgLbJVkIvE2177F_WwXfoHP1geqleFdhDCxOkrRWt0OjZzkreTNkVgDQ_ImvY8T1e3N6xFuFNNqJm8xkN91rD-UGjm-0AAexyjLIsrCKcY1htXxzCNxdDucATaXo5qnvMvsTrAshZ/w395-h400/Sidestream%20Capnography.png" width="395"></a><figcaption>Sidestream capnography</figcaption></div>
+<p><strong>Mainstream:</strong> a small sensor clips directly onto an airway adapter in the breathing circuit, between the endotracheal tube
+and the ventilator Y-piece, and measures the gas as it flows past. Nothing is drawn away from the patient, the response is
+very fast, and there is no water trap. It is used mainly in intubated, ventilated and anaesthetised patients.</p>
+<div class="bmp-fig"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPWf7x_VA87uvr29wm89nYF4h4gIQuNJvQzcKAWy8ASTBqmugc2HL-bKPasyCy6joPyUe1tKi9Ak0BjX6mo4FeaD7HqZT3gDNk84J39zczebV7fjZCzQ2Fr2gZ2htsxEE4nZ88FhId6ERs_TfrBUFMJqmlJO7hB3Oq4PdZgxDmiKrIKD7FW3dlurRb/s499/Mainstream%20Capnography.png"><img alt="Mainstream capnography" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPWf7x_VA87uvr29wm89nYF4h4gIQuNJvQzcKAWy8ASTBqmugc2HL-bKPasyCy6joPyUe1tKi9Ak0BjX6mo4FeaD7HqZT3gDNk84J39zczebV7fjZCzQ2Fr2gZ2htsxEE4nZ88FhId6ERs_TfrBUFMJqmlJO7hB3Oq4PdZgxDmiKrIKD7FW3dlurRb/w400-h391/Mainstream%20Capnography.png" width="400"></a><figcaption>Mainstream capnography</figcaption></div>
+<table>
+<thead><tr><th>&nbsp;</th><th>Sidestream</th><th>Mainstream</th></tr></thead>
+<tr><th>Where CO<sub>2</sub> is measured</th><td>Inside the monitor, after the gas travels down a sample line</td><td>At the airway, in the sensor clipped on the adapter</td></tr>
+<tr><th>Patients</th><td>Intubated or not (cannula, mask)</td><td>Mainly intubated / ventilated</td></tr>
+<tr><th>Response</th><td>Slight delay from the sample line</td><td>Fastest, no transport delay</td></tr>
+<tr><th>Weak points</th><td>Sample line blockage, water trap, leaks</td><td>Adds weight at the airway; sensor and cable can be dropped or damaged</td></tr>
+<tr><th>Cost</th><td>Lower sensor cost, ongoing sample lines and water traps</td><td>Higher sensor cost: the precision optics and heater sit in a small, rugged unit that must survive daily handling</td></tr>
+</table>
+
+<h2 id="inside">Inside a mainstream ETCO<sub>2</sub> sensor</h2>
+<p>A mainstream sensor is a miniature <strong>non-dispersive infrared (NDIR)</strong> gas analyser. CO<sub>2</sub> strongly absorbs infrared
+light at about 4.26 µm, so the more CO<sub>2</sub> in the breath, the less infrared reaches the detector. The main blocks are:</p>
+<ul>
+<li><strong>Infrared source:</strong> shines through the windows of the airway adapter.</li>
+<li><strong>Airway adapter (sample cell):</strong> the disposable part with two clear windows that the breath passes between.</li>
+<li><strong>Optical filters and detector:</strong> a measurement channel tuned to the CO<sub>2</sub> absorption band, plus a
+<strong>reference channel</strong> at a wavelength CO<sub>2</sub> doesn't absorb. Comparing the two cancels out ageing of the source
+and dirt on the windows. This is called dual-channel NDIR.</li>
+<li><strong>Heater:</strong> keeps the optics slightly above body temperature so breath moisture doesn't condense on the windows.
+This is why the sensor needs a warm-up time.</li>
+<li><strong>Microprocessor:</strong> converts the detector signal into a CO<sub>2</sub> value (mmHg, kPa or %), the capnogram and the
+respiratory rate (from the time between breaths), and sends them to the monitor.</li>
+</ul>
+<p>Modern sensors are <strong>factory calibrated</strong>. In normal use they only need a <strong>zero</strong> when the monitor asks
+for one, and a yearly accuracy check with test gas.</p>
+<p>In this video, a mainstream ETCO<sub>2</sub> sensor is taken apart to show these components:</p>
+<div class="bmp-video"><iframe src="https://www.youtube.com/embed/TaYRSrzVVHw" title="Mainstream ETCO2 sensor teardown" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+
+<h2 id="setup">Setting up a mainstream sensor</h2>
+<ol>
+<li>Connect the sensor cable to the monitor and wait for the warm-up message to clear.</li>
+<li>Check that the airway adapter is intact and its windows are clean and dry, then press the sensor onto it until it <strong>clicks</strong>.</li>
+<li>Zero the sensor if the monitor asks for it (see below).</li>
+<li>Check that the monitor's <strong>barometric pressure</strong> setting matches your location. A wrong setting gives a wrong reading.</li>
+<li>Fit the adapter at the patient end of the circuit, between the elbow and the ventilator Y-piece (between the HME and the Y-piece if an HME is used).
+Not between the tube and the elbow.</li>
+<li>Point the sensor cable away from the patient, and keep the <strong>sensor upright</strong> so fluid can't collect on the adapter windows.</li>
+</ol>
+
+<h2 id="zero">Zeroing the sensor</h2>
+<p>Zeroing teaches the sensor the optical characteristics of the current airway adapter. Do it only when the monitor
+requests it, or after changing to a different type of adapter.</p>
+<ol>
+<li>Let the sensor warm up. Waiting about <strong>5 minutes</strong> gives the best results.</li>
+<li>Fit the airway adapter and keep it away from every source of CO<sub>2</sub>: the patient, the ventilator exhaust and your own breath.</li>
+<li>Start the zero from the monitor's CO<sub>2</sub> menu. It typically takes <strong>15–20 seconds</strong> and no more than 40 seconds.</li>
+</ol>
+<p>The sensor refuses to zero if it has detected a breath in the last <strong>20 seconds</strong> or its temperature isn't stable yet.
+That is a protection, not a fault.</p>
+
+<h2 id="accuracy">Yearly accuracy check with 5% CO<sub>2</sub> gas</h2>
+<p>Recommended every <strong>12 months</strong>, and after any repair:</p>
+<ol>
+<li>Connect the sensor and an airway adapter to the monitor, switch on, and let it warm up fully.</li>
+<li>Put the monitor in its CO<sub>2</sub> accuracy (or service) mode so it shows the instantaneous CO<sub>2</sub> value. Set units to <strong>%</strong>.</li>
+<li>Set the gas compensation (O<sub>2</sub>, N<sub>2</sub>O) to match the test gas, which is balance nitrogen.</li>
+<li>Zero the sensor.</li>
+<li>Flow <strong>5 % CO<sub>2</sub>, balance N<sub>2</sub></strong> through the adapter at <strong>2 L/min</strong> from a regulated cylinder.</li>
+<li>After 30 seconds, read the value. Pass: <strong>5 % ± 0.26 %</strong>, with the waveform a flat line at about 5 %.</li>
+<li>Put the units and gas compensation settings back to what they were before.</li>
+</ol>
+
+<h2 id="cleaning">Cleaning and airway adapters</h2>
+<ul>
+<li>Wipe the sensor case, cable and connector with a cloth dampened with 70 % alcohol, or a clean damp cloth, and let it air-dry.</li>
+<li><strong>Never immerse or sterilise the sensor.</strong></li>
+<li>Airway adapters and sidestream sampling lines are <strong>single-patient use</strong>. Re-using them risks cross-infection.
+Dispose of them as clinical (biohazard) waste.</li>
+<li>Use only the adapters approved for that sensor. A different adapter can change the optical path and the reading.</li>
+</ul>
+
+<h2 id="faults">Troubleshooting</h2>
+<table>
+<thead><tr><th>Problem</th><th>What to check</th></tr></thead>
+<tr><td>No reading or flat line</td><td>Adapter seated (click)? Sensor still warming up? Adapter windows wet or dirty? Try a new adapter.</td></tr>
+<tr><td>"Zero required" or the zero fails</td><td>Remove the adapter from the circuit and away from breath, wait 20 s, make sure warm-up is complete, then retry.</td></tr>
+<tr><td>Reading consistently low or high</td><td>Barometric pressure setting, gas compensation settings, a leak in the circuit, a contaminated adapter. Then do the 5 % gas check.</td></tr>
+<tr><td>Baseline above zero</td><td>Zero the sensor with a clean adapter. If it persists on a patient, suspect rebreathing.</td></tr>
+<tr><td>Intermittent "sensor fault" or the value drops out</td><td>Cable damage, especially at the strain relief near the sensor and the connector. Check the connector pins.</td></tr>
+<tr><td>Sidestream: occlusion or filter-line alarm</td><td>Kinked or wet sample line, full water trap or filter. Replace the consumables before suspecting the module.</td></tr>
+<tr><td>Sidestream: reading too low</td><td>Leak at the sample-line connections or water trap. Block the inlet: the occlusion alarm should appear.</td></tr>
+</table>
+
+<h2 id="pm">PM checklist</h2>
+<ul>
+<li>Visual check of the sensor housing, windows, cable and connector for cracks, cuts or bent pins</li>
+<li>Warm-up and zero completed successfully</li>
+<li>5 % CO<sub>2</sub> accuracy check within ±0.26 % (or the manufacturer's limit)</li>
+<li>Apnoea alarm triggers when the sensor is left in room air for the set apnoea time</li>
+<li>Barometric pressure and gas compensation settings correct</li>
+<li>Sidestream: water trap, filter and sample line replaced as scheduled; occlusion alarm works</li>
+<li>Results, sensor serial number and test-gas lot recorded on the PM report</li>
+</ul>
+
+<h2 id="specs">Sensor specifications</h2>
+<p>Unless stated otherwise, specifications for this type of sensor are measured after a zero, with 5 % CO<sub>2</sub> (balance N<sub>2</sub>)
+at 25 °C, 760 mmHg and 2 L/min. Allow about 20 minutes of stabilisation for full-specification testing across the temperature
+range. The tables below are for the sensor shown in the video. Values vary between manufacturers.</p>
+<div class="bmp-fig"><img alt="Mainstream ETCO2 sensor general specifications" src="{{SPEC_IMG_1}}" width="440"></div>
+<div class="bmp-fig"><img alt="Mainstream ETCO2 sensor specifications, continued" src="{{SPEC_IMG_2}}" width="445"></div>
+
+<div class="bmp-box"><strong>Have a question about ETCO<sub>2</sub> sensors or capnography modules?</strong> Leave a comment below
+with the monitor or sensor model and what you're seeing, and I'll reply with what I can.</div>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/2026/12/mindray-imec-patient-monitor-service.html">Mindray iMEC patient monitor service guide (includes CO2 calibration)</a></li>
+<li><a href="/search/label/Patient%20Monitors">All patient monitor posts</a></li>
+<li><a href="/p/biomedical-manual-library.html">Biomedical Manual Library</a></li>
+</ul>
+
+<p style="font-size:.85em;color:#7b8794">For education and maintenance reference. Clinical decisions should follow your hospital's
+protocols, and equipment must be serviced according to the manufacturer's instructions.</p>
+
+</div>
