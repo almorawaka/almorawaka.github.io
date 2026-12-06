@@ -1,0 +1,281 @@
+<!--
+  UPDATED POST: Understanding Anesthesia Machines (rewrite of the July 2025 post, using the June 2026 anaesthesia machine training notes)
+  Blogger: open the published post > Edit > "HTML view" > select all > paste everything below > Update.
+  NOTE: {{MAIN_IMG}} stands for the component diagram already in the live post (a pasted-in image stored inside the post).
+  It was kept unchanged when this version was published through the API.
+
+  Post title:          Anesthesia Machine Guide: Gas Supply, Safety & Faults
+  Labels:              Anesthesia Machine, Preventive maintenance
+  Permalink:           2025/07/understanding-anesthesia-machines-heart.html   (already live: keep it)
+  Search description:  How an anesthesia machine works: gas supply, flowmeters, vaporizers, circle system, bellows, scavenging, safety systems, checks and faults.
+
+  SOURCES: original write-up from the anaesthesia machine training (Eulji University / KOFIH, June 2026) and the Gradian UAM
+  user guide and pre-use checklist. No training slides or manual pages are reproduced or embedded.
+  Ads: none placed manually. AdSense Auto ads (already on for the blog) fills the page.
+-->
+<style>
+.bmp{line-height:1.65;color:#1f2933}
+.bmp *{box-sizing:border-box}
+.bmp-box{background:#f4f8fa;border-left:4px solid #1d7a8c;border-radius:8px;padding:14px 18px;margin:16px 0}
+.bmp table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+.bmp th,.bmp td{border:1px solid #dde3e8;padding:8px 10px;text-align:left;vertical-align:top}
+.bmp th{background:#eef4f7}
+.bmp-toc a{text-decoration:none}
+.bmp-warn{background:#fff7ed;border-left:4px solid #d97706;border-radius:8px;padding:12px 16px;font-size:.92em;margin:16px 0}
+.bmp-fig{text-align:center;margin:18px 0}
+.bmp-fig img{max-width:100%;height:auto;border-radius:6px}
+.bmp-fig figcaption{font-size:.88em;color:#52606d;margin-top:6px}
+</style>
+<div class="bmp">
+
+<p>In an operating theatre, few pieces of equipment matter as much as the <strong>anesthesia machine</strong>. It delivers
+oxygen and anesthetic agents in precise amounts, breathes for the patient, and removes the gas the patient exhales, all
+while protecting the patient from hypoxic mixtures and excessive pressure. This guide explains how the machine works from
+the gas inlet to the patient and back, the safety systems built into it, the checks to do before use, and the faults
+biomedical technicians meet most often.</p>
+
+<div class="bmp-box"><strong>About these notes:</strong> this article was updated after an anesthesia machine training
+programme at <strong>Eulji University, Korea (Korea Foundation for International Healthcare, KOFIH), June 2026</strong>. The course
+combined classroom sessions, live demonstrations and hands-on work on anesthesia workstations, covering both the clinical and
+the engineering side.</div>
+
+<div class="bmp-box bmp-toc">
+<strong>On this page</strong><br>
+<a href="#what">1. What an anesthesia machine does</a><br>
+<a href="#gas">2. Gas supply: pipelines, cylinders and colour codes</a><br>
+<a href="#flow">3. Flowmeters, anti-hypoxia and oxygen safety</a><br>
+<a href="#vapor">4. Vaporizers</a><br>
+<a href="#circuit">5. Breathing systems: circle and Bain</a><br>
+<a href="#vent">6. Manual and mechanical ventilation, APL and bellows</a><br>
+<a href="#scav">7. Scavenging (AGSS)</a><br>
+<a href="#monitor">8. Monitoring: pressure, compliance and resistance</a><br>
+<a href="#specs">9. Typical specifications</a><br>
+<a href="#uam">10. Draw-over machines for low-resource settings (Gradian UAM)</a><br>
+<a href="#checks">11. Pre-use check and PM checklist</a><br>
+<a href="#faults">12. Alarms and troubleshooting</a><br>
+<a href="#abbr">13. Abbreviations</a>
+</div>
+
+<h2 id="what">What an anesthesia machine does</h2>
+<p>An anesthesia machine, also called an anesthesia workstation, has three jobs:</p>
+<ol>
+<li><strong>Deliver anesthetic gas:</strong> mix oxygen, air and nitrous oxide at set flows, and add a volatile agent (sevoflurane, isoflurane, desflurane).</li>
+<li><strong>Breathe for the patient:</strong> by hand with the reservoir bag, or with the built-in ventilator.</li>
+<li><strong>Remove excess gas:</strong> absorb exhaled CO<sub>2</sub> so gas can be re-breathed safely, and send waste gas out of the theatre.</li>
+</ol>
+<p>General anesthesia itself combines four effects: pain relief (analgesia), loss of consciousness and memory, muscle relaxation,
+and suppression of reflexes. Inhaled agents delivered by the machine are one part of that, alongside intravenous drugs.</p>
+
+<div class="bmp-fig"><img alt="Main components of an anesthesia machine: flowmeter, vaporizers, ventilator, CO2 absorber, breathing circuit, cylinder yoke" src="{{MAIN_IMG}}" width="640"><figcaption>Main components of an anesthesia machine</figcaption></div>
+
+<h2 id="gas">Gas supply: pipelines, cylinders and colour codes</h2>
+<p>The machine takes gas from two sources, and the pressure is reduced in stages on the way to the patient:</p>
+<table>
+<thead><tr><th>Source</th><th>Pressure</th><th>How it connects</th></tr></thead>
+<tr><td><strong>Hospital pipeline</strong> (main supply)</td><td>About <strong>50 psi</strong> (≈ 3.5–4 bar) at the wall outlet</td><td>Colour-coded hoses with gas-specific <strong>DISS</strong> (Diameter Index Safety System) fittings at both ends, so an oxygen hose physically cannot fit the nitrous oxide inlet</td></tr>
+<tr><td><strong>Cylinders</strong> (backup), usually E-size on the machine</td><td>Oxygen up to about <strong>2,200 psi</strong> when full</td><td>Hanger <strong>yokes</strong> with the <strong>Pin Index Safety System (PISS)</strong>: pins on the yoke match holes in the cylinder valve, unique to each gas</td></tr>
+</table>
+<p>Inside the machine, each gas passes a filter and a non-return valve, then <strong>pressure regulators</strong> bring it down to a lower,
+stable working pressure for the flowmeters (around 30 psi in many designs). <strong>Relief valves</strong> protect the internal circuits from
+over-pressure. Supply pressure gauges on the front show pipeline and cylinder pressure separately. Always check both.</p>
+<table>
+<thead><tr><th>Gas</th><th>International (ISO)</th><th>USA</th></tr></thead>
+<tr><td>Oxygen</td><td>White</td><td>Green</td></tr>
+<tr><td>Nitrous oxide</td><td>Blue</td><td>Blue</td></tr>
+<tr><td>Medical air</td><td>Black and white</td><td>Yellow</td></tr>
+</table>
+<p>Colour codes, PISS and DISS exist for one reason: to make it hard to connect the wrong gas. Never bypass them with adaptors.</p>
+
+<h2 id="flow">Flowmeters, anti-hypoxia and oxygen safety</h2>
+<ul>
+<li><strong>Reading a flowmeter:</strong> read a rotating <strong>bobbin (float) at its top</strong> and a <strong>ball at its centre</strong>. Some
+machines use one tube per gas, others a fine and a coarse tube in series. Modern workstations may show flow digitally instead.</li>
+<li><strong>Anti-hypoxia (proportioning) system:</strong> stops you setting nitrous oxide so high that the fresh gas has too little oxygen.
+It works either with a <strong>mechanical link</strong> between the O<sub>2</sub> and N<sub>2</sub>O knobs (a chain-and-sprocket design such as
+Datex-Ohmeda's Link-25 keeps at least about 25 % oxygen), or with an electronically controlled <strong>proportional valve</strong>.</li>
+<li><strong>Oxygen failure protection:</strong> if oxygen supply pressure falls, an audible and visual alarm triggers (typically below about
+<strong>20–25 psi</strong>, or the manufacturer's value), and a cut-off valve reduces or stops the flow of nitrous oxide and other gases.</li>
+<li><strong>Oxygen flush:</strong> delivers a very high flow of pure oxygen (about <strong>35–70 L/min</strong>) straight to the common gas outlet,
+<strong>bypassing the flowmeters and vaporizer</strong>. It is for quickly refilling the circuit. Used during mechanical inspiration on an
+intubated patient, it can cause barotrauma.</li>
+<li><strong>Auxiliary oxygen flowmeter:</strong> a separate 0–10 L/min outlet for a nasal cannula or mask, independent of the breathing circuit.</li>
+</ul>
+
+<h2 id="vapor">Vaporizers</h2>
+<p>A vaporizer turns a liquid volatile agent into vapour and adds a precise percentage to the fresh gas. Each vaporizer is
+<strong>agent-specific</strong> and should be filled with a <strong>keyed filler</strong> so the wrong agent can't be poured in.</p>
+<ul>
+<li><strong>Interlock:</strong> when two vaporizers are mounted, an interlock (for example the Selectatec manifold, or cams and levers on
+the back bar) allows <strong>only one to be switched on at a time</strong>.</li>
+<li><strong>Mounting:</strong> plug-in (Selectatec-type) or fixed cage-mount. Some modern machines use electronic vaporizers or agent cassettes.</li>
+<li><strong>Technician checks:</strong> agent level, a firm seat on the manifold with no leak, a smooth dial that locks at zero, and the
+interlock working. Concentration accuracy is checked with an agent analyser.</li>
+</ul>
+
+<h2 id="circuit">Breathing systems: circle and Bain</h2>
+<p><strong>Circle system</strong> (standard on anesthesia workstations): exhaled gas passes through a <strong>CO<sub>2</sub> absorber</strong> and is
+re-breathed, with <strong>one-way inspiratory and expiratory valves</strong> keeping the flow going round in one direction. Fresh gas
+keeps flowing throughout the cycle. During expiration it is pushed towards the absorber and breathed in on the next breath.</p>
+<table>
+<thead><tr><th>Circle system: advantages</th><th>Circle system: disadvantages</th></tr></thead>
+<tr><td>Stable inspired gas concentration; conserves heat and humidity; allows low fresh gas flows (typical semi-closed use is about 3–6 L/min, and lower with good monitoring), so it saves agent and oxygen</td><td>Bulky; a sticking one-way valve causes rebreathing; the absorbent must be checked and changed when its colour indicator shows exhaustion</td></tr>
+</table>
+<p><strong>CO<sub>2</sub> absorber:</strong> a single canister (often manual use) or a dual canister, sometimes with a bypass so the canister can
+be changed during a case. Many machines now use disposable cartridges. The absorbent (soda lime) changes colour as it is used up,
+for example from white to violet or pink to white depending on the product. Change it according to the indicator and the manufacturer's
+instructions, and never let it dry out.</p>
+<p><strong>Bain circuit</strong> (a coaxial Mapleson D): the fresh gas runs in an inner tube, and exhaled gas leaves through the outer tube.</p>
+<ul>
+<li><strong>Benefits:</strong> light, with low resistance (no valves or absorbent).</li>
+<li><strong>Drawbacks:</strong> needs high fresh gas flows to prevent rebreathing, which uses a lot of oxygen and can cool the patient. A
+disconnected or kinked inner tube can go unnoticed. The <strong>Pethick test</strong> (an oxygen flush with the patient end occluded)
+checks the inner tube's integrity before use.</li>
+</ul>
+
+<h2 id="vent">Manual and mechanical ventilation, APL and bellows</h2>
+<ul>
+<li><strong>Bag / ventilator selector:</strong> switches the circuit between hand ventilation with the reservoir bag and the mechanical ventilator.</li>
+<li><strong>APL (adjustable pressure-limiting, "pop-off") valve:</strong> during manual or spontaneous breathing, it lets excess gas escape
+once pressure passes the set value (typically 2–70 cmH<sub>2</sub>O). Partly close it to build enough pressure to inflate the lungs with the bag.
+In ventilator mode it is taken out of the circuit, otherwise it would leak.</li>
+<li><strong>Patient manometer</strong> on the absorber block: shows circuit pressure (typically −20 to +100 cmH<sub>2</sub>O).</li>
+<li><strong>Ventilator and bellows:</strong> drive gas pressurises the chamber around a bellows, which squeezes gas into the patient circuit.
+During expiration a <strong>spill valve</strong> sends excess gas to the scavenger.</li>
+</ul>
+<table>
+<thead><tr><th>&nbsp;</th><th>Ascending ("standing") bellows</th><th>Descending ("hanging") bellows</th></tr></thead>
+<tr><td>Movement</td><td>Rises during expiration, pushed down during inspiration</td><td>Falls during expiration, pushed up during inspiration</td></tr>
+<tr><td>On a disconnection or big leak</td><td><strong>Collapses and stays down</strong>, so the problem is obvious</td><td><strong>Keeps moving</strong> and draws in room air, so a disconnection can be missed</td></tr>
+<tr><td>Safety</td><td>Preferred on modern machines</td><td>Needs reliable pressure and volume alarms</td></tr>
+</table>
+
+<h2 id="scav">Scavenging (AGSS)</h2>
+<p>Waste anesthetic gas must be removed from the theatre to protect staff from long-term exposure. The machine's waste gas outlet
+(usually a <strong>30 mm</strong> connector, a different size from breathing-circuit connectors to prevent misconnection) feeds the
+anesthetic gas scavenging system (AGSS).</p>
+<ul>
+<li><strong>Active scavenging:</strong> connected to a vacuum or dedicated extraction system. An interface (receiver) balances suction against
+the waste gas flow, so that it doesn't pull gas out of the patient circuit and doesn't let gas spill into the room.</li>
+<li><strong>Open interface:</strong> a canister open to atmosphere with a floating-ball indicator showing the suction flow is in the correct range.
+It has no valves.</li>
+<li><strong>Passive scavenging:</strong> no suction, just a wide-bore hose to the outside. Simple, but it depends on hose routing and
+weather, so keep the hose short and unobstructed.</li>
+</ul>
+
+<h2 id="monitor">Monitoring: pressure, compliance and resistance</h2>
+<p>Workstations measure <strong>inspired oxygen (FiO<sub>2</sub>)</strong> on the inspiratory side (often with a galvanic oxygen cell that needs
+regular calibration and periodic replacement), <strong>airway pressure</strong>, and <strong>tidal and minute volume</strong> from flow
+sensors (expired volume on the expiratory side). Modern machines add waveforms, and agent and CO<sub>2</sub> monitoring.</p>
+<p>One of the most useful lessons for troubleshooting is how to tell <strong>resistance</strong> from <strong>compliance</strong>
+problems, because both raise the peak pressure and trigger the same "high airway pressure" alarm:</p>
+<table>
+<thead><tr><th>Pattern (volume control)</th><th>Meaning</th><th>Typical causes</th></tr></thead>
+<tr><td><strong>Peak ↑, plateau unchanged</strong> (bigger gap between Ppeak and Pplat)</td><td>Airway <strong>resistance</strong> has increased</td><td>Kinked or blocked tube or circuit, secretions, bronchospasm, a wet filter or HME, a sticking expiratory valve</td></tr>
+<tr><td><strong>Peak ↑ and plateau ↑ together</strong></td><td>Lung or chest <strong>compliance</strong> has fallen</td><td>Patient factors: pneumothorax, abdominal insufflation, patient position, endobronchial intubation, fluid on the lungs</td></tr>
+</table>
+<p>For the technician, this is the quickest way to decide whether a complaint is about the <strong>machine</strong> (resistance in the circuit,
+valves or sensors) or about the <strong>patient</strong>. Test the machine on a test lung: if pressures are normal there, the machine is
+probably not the cause.</p>
+
+<h2 id="specs">Typical specifications</h2>
+<table>
+<thead><tr><th>&nbsp;</th><th>Basic machine</th><th>Modern workstation</th></tr></thead>
+<tr><td>Gases</td><td>O<sub>2</sub> + N<sub>2</sub>O (sometimes air), glass flow tubes</td><td>O<sub>2</sub> + N<sub>2</sub>O + air; glass tubes or electronic flow control</td></tr>
+<tr><td>Anti-hypoxia</td><td colspan="2">Mechanical link or proportional control</td></tr>
+<tr><td>Vaporizers</td><td>1–2, cage-mount or Selectatec</td><td>1–2 Selectatec, or electronic vaporizers</td></tr>
+<tr><td>Ventilator</td><td>Electronically controlled, volume control (CMV)</td><td>Microprocessor controlled: VCV, PCV, SIMV, pressure support</td></tr>
+<tr><td>Tidal volume</td><td>100–1500 mL</td><td>Paediatric about 20–300 mL, adult 100–1500 mL</td></tr>
+<tr><td>Rate / I:E</td><td colspan="2">About 4–60 bpm; I:E from 3:1 to 1:6</td></tr>
+<tr><td>Monitoring</td><td>Pressure, set volume, rate, O<sub>2</sub> % (separate monitor)</td><td>Inspired and expired volume, MV, Ppeak, Pmean, Pplat, FiO<sub>2</sub>, compliance, resistance, waveforms</td></tr>
+<tr><td>Alarms</td><td>Airway pressure, O<sub>2</sub> supply failure, mains failure, low battery (about 10 min backup)</td><td>Adds high/low volume, MV, rate, FiO<sub>2</sub>, apnoea (10–40 s); about 30 min or more battery backup</td></tr>
+</table>
+<p>Workstations are made by several large manufacturers, including Dräger, GE HealthCare (Datex-Ohmeda), Mindray and Penlon. The
+principles above apply to all of them, but always follow the specific model's manual for settings and limits.</p>
+
+<h2 id="uam">Draw-over machines for low-resource settings (Gradian UAM)</h2>
+<p>Where electricity and compressed gases are unreliable, a machine like the <strong>Gradian Universal Anaesthesia Machine (UAM)</strong>
+takes a different approach:</p>
+<ul>
+<li>It has a built-in <strong>oxygen concentrator</strong> (up to 10 L/min at about 90–95 % oxygen), with cylinder or pipeline oxygen as backup.</li>
+<li>It works on a <strong>draw-over</strong> principle: if the patient needs more gas than the oxygen supply provides, room air is drawn in
+automatically, so the machine keeps working even if all oxygen fails. The reservoir bag shows the balance: partly inflated when supply
+matches demand, empty or flat when air is being drawn in, and full when there is excess oxygen.</li>
+<li>Ventilation is by a hand-operated <strong>bellows</strong> (about 1600 mL), with a pressure relief valve at <strong>55 cmH<sub>2</sub>O</strong>
+and a balloon valve at the expiratory port that shows each breath.</li>
+<li>An inspired-oxygen monitor with battery backup, low-resistance vaporizers (0.5–4 %), and a <strong>nitrous oxide cut-off</strong> if
+oxygen falls below 25 %.</li>
+</ul>
+<p><strong>Daily checks on a UAM</strong> include: brakes and stability; gas sources and a tug test on hoses; bellows and balloon valve
+movement; a leak check by inflating a 2 L bag or test lung; the relief pressure test with the Y-piece blocked (maximum
+55 cmH<sub>2</sub>O); water trap emptied; vaporizer level and selector; <strong>oxygen monitor calibration at 100 % and room air
+(21 %)</strong>; concentrator output above 90 % at 8 L/min; and confirming that nitrous oxide cuts off when oxygen is turned down below 25 %.</p>
+
+<h2 id="checks">Pre-use check and PM checklist</h2>
+<p><strong>Before every session</strong> (user check, often with a printed checklist):</p>
+<ol>
+<li>Machine stable, brakes on, clean; mains connected; battery charged.</li>
+<li>Pipeline pressures normal, and a tug test on each hose. Backup cylinders present, with enough pressure, then closed.</li>
+<li>Flowmeters move smoothly, and the anti-hypoxia system works (N<sub>2</sub>O can't be set with too little O<sub>2</sub>).</li>
+<li>Vaporizers filled, seated and locked, and only one can be turned on.</li>
+<li>Oxygen sensor calibrated (21 % and 100 % where possible).</li>
+<li>Breathing system assembled and leak-tested; one-way valves moving; absorbent not exhausted.</li>
+<li>APL valve opens and closes correctly; bag/ventilator selector works.</li>
+<li>Ventilator runs on a test lung, with correct volumes and pressures; disconnection and high-pressure alarms trigger.</li>
+<li>Scavenging connected and working; suction, airway equipment and a manual resuscitator (self-inflating bag) available.</li>
+</ol>
+<p><strong>Preventive maintenance by the biomedical team</strong> (typically every 6–12 months, per the manufacturer):</p>
+<ul>
+<li>High-pressure and low-pressure leak tests</li>
+<li>Regulator outputs and supply alarms, including the oxygen failure alarm and the N<sub>2</sub>O cut-off</li>
+<li>Flowmeter accuracy and anti-hypoxia ratio</li>
+<li>Vaporizer output checked with an agent analyser</li>
+<li>Ventilator volume, pressure and rate accuracy against a calibrated analyser</li>
+<li>Flow sensor and oxygen cell calibration; oxygen cell replaced when it fails calibration or reaches end of life</li>
+<li>Seals, O-rings, one-way valve discs, bellows and the absorber gasket inspected or replaced</li>
+<li>Battery run-time, mains-failure changeover, and electrical safety test</li>
+</ul>
+
+<h2 id="faults">Alarms and troubleshooting</h2>
+<table>
+<thead><tr><th>Problem or alarm</th><th>Check first</th><th>Then suspect</th></tr></thead>
+<tr><td>O<sub>2</sub> (or N<sub>2</sub>O) supply pressure low</td><td>Pipeline pressure; hose connected properly; open the backup cylinder at once</td><td>Leak in the gas module, a broken sealing ring, the high-pressure sensor board, the control board</td></tr>
+<tr><td>Flowmeter won't open or close</td><td>Supply pressure at the inlet</td><td>Damaged flowmeter or needle valve</td></tr>
+<tr><td>"Breathing circuit not installed"</td><td>Absorber or circuit block fully seated and locked</td><td>Position switch in the transfer block, its wiring, the control board</td></tr>
+<tr><td>Set pressure or tidal volume not reached; low volume or low pressure alarm</td><td>Circuit leak (absorber seal, canister, hoses, bag); one-way valves; APL closed in ventilator mode; leak test</td><td>Flow sensor, patient manometer, pressure or flow sensor board</td></tr>
+<tr><td>High airway pressure</td><td>Kinked or blocked circuit, tube or filter; compare peak and plateau (see above)</td><td>Expiratory valve, PEEP valve, spill valve stuck</td></tr>
+<tr><td>Continuous high pressure (above the limit for about 15 s)</td><td>Blocked expiratory limb or scavenging, kinked hose, APL closed</td><td>Expiratory or spill valve</td></tr>
+<tr><td>Negative pressure (about −10 cmH<sub>2</sub>O)</td><td>Patient breathing in against too little fresh gas, so increase flow; scavenger suction too strong</td><td>Negative pressure relief valve on the scavenging receiver</td></tr>
+<tr><td>Apnoea alarm</td><td>Typically triggers when airway pressure stays below PEEP + 3 cmH<sub>2</sub>O <em>and</em> expired volume stays below 10 mL for about 20 s. Check for disconnection, and ventilate manually if needed.</td><td>Flow sensor, pressure sensor</td></tr>
+<tr><td>FiO<sub>2</sub> reading wrong or drifting</td><td>Calibrate the oxygen cell at 21 % (and 100 %)</td><td>Exhausted oxygen cell, sensor cable</td></tr>
+<tr><td>Low battery / mains failure</td><td>Reconnect mains; be ready to ventilate by hand</td><td>Battery that won't reach full charge within about 24 h, so replace it</td></tr>
+</table>
+<p>Many alarms are about settings rather than faults. High or low volume, minute volume, rate and FiO<sub>2</sub> alarms usually mean the
+alarm limits don't match the current settings. Rule that out before taking the machine apart.</p>
+
+<h2 id="abbr">Abbreviations</h2>
+<table>
+<thead><tr><th>Term</th><th>Meaning</th><th>Term</th><th>Meaning</th></tr></thead>
+<tr><td>AGSS</td><td>Anesthetic gas scavenging system</td><td>APL</td><td>Adjustable pressure-limiting valve</td></tr>
+<tr><td>ACGO</td><td>Auxiliary common gas outlet</td><td>FiO<sub>2</sub></td><td>Inspired oxygen fraction</td></tr>
+<tr><td>VCV / PCV</td><td>Volume / pressure control ventilation</td><td>PEEP</td><td>Positive end-expiratory pressure</td></tr>
+<tr><td>Ppeak / Pplat / Pmean</td><td>Peak / plateau / mean airway pressure</td><td>VT, VTi, VTe</td><td>Tidal volume, inspired, expired</td></tr>
+<tr><td>MV</td><td>Minute ventilation (L/min)</td><td>I:E</td><td>Inspiratory : expiratory time ratio</td></tr>
+<tr><td>C / R</td><td>Compliance / resistance</td><td>PISS / DISS</td><td>Pin / diameter index safety system</td></tr>
+<tr><td>ISO / SEV / DES</td><td>Isoflurane / sevoflurane / desflurane</td><td>BTPS</td><td>Body temperature and pressure, saturated</td></tr>
+</table>
+
+<div class="bmp-box"><strong>Have a question about an anesthesia machine?</strong> Leave a comment below with the make and model
+and the alarm or fault you're seeing, and I'll reply with what I can.</div>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/2023/03/end-tidal-carbon-dioxide-etco2.html">ETCO2 and capnography explained</a></li>
+<li><a href="/search/label/Anesthesia%20Machine">All anesthesia machine posts</a></li>
+<li><a href="/p/biomedical-manual-library.html">Biomedical Manual Library</a></li>
+</ul>
+
+<p style="font-size:.85em;color:#7b8794">For education and maintenance reference. Anesthesia equipment must be checked, used and
+serviced according to the manufacturer's instructions and your hospital's procedures. Gradian and UAM are trademarks of Gradian
+Health Systems; other trademarks belong to their owners.</p>
+
+</div>
