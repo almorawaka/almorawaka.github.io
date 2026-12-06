@@ -1,0 +1,255 @@
+<!--
+  MANUAL POST #5: Mindray iMEC12 / iMEC10 / iMEC8 patient monitor – technician's service guide (original write-up, no PDF embedded)
+  Blogger: open the published post > Edit > "HTML view" > select all > paste everything below > Update.
+
+  Post title:          Mindray iMEC12/10/8 Service Guide: PM, Calibration & Faults
+  Labels:              Patient Monitors, Mindray, Service Guides, Preventive maintenance
+  Permalink:           2026/12/mindray-imec-patient-monitor-service.html
+  Search description:  Mindray iMEC12, iMEC10 and iMEC8 patient monitor service guide: PM schedule, NIBP and CO2 calibration, test limits and fault-finding.
+
+  WHY NO PDF VIEWER: the source Mindray service manual states it is confidential and that reproduction or distribution
+  without Mindray's written permission is forbidden. This post is an original summary instead. Service passwords are
+  deliberately left out.
+  Ads: none placed manually. AdSense Auto ads (already on for the blog) fills the page.
+-->
+<style>
+.bmp{line-height:1.65;color:#1f2933}
+.bmp *{box-sizing:border-box}
+.bmp-box{background:#f4f8fa;border-left:4px solid #1d7a8c;border-radius:8px;padding:14px 18px;margin:16px 0}
+.bmp table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+.bmp th,.bmp td{border:1px solid #dde3e8;padding:8px 10px;text-align:left;vertical-align:top}
+.bmp th{background:#eef4f7;width:34%}
+.bmp thead th{width:auto}
+.bmp-toc a{text-decoration:none}
+.bmp-warn{background:#fff7ed;border-left:4px solid #d97706;border-radius:8px;padding:12px 16px;font-size:.92em;margin:16px 0}
+</style>
+<div class="bmp">
+
+<p>The <strong>Mindray iMEC</strong> family (iMEC12, iMEC10 and iMEC8, named after their 12-, 10- and 8-inch screens) is a
+compact bedside patient monitor found in wards, recovery rooms and HDUs. This guide pulls together what a biomedical
+technician needs on the bench: how the monitor is built, the preventive maintenance schedule, every performance test with
+its pass limit, calibration steps, and a fault-finding table organised by symptom. It is a workshop companion. It does not
+replace Mindray's official service manual, which you should always follow.</p>
+
+<div class="bmp-warn"><strong>For trained biomedical / service engineers only.</strong> Disconnect the patient before any
+test or repair. The maintenance menus need passwords that are given in Mindray's service documentation, and they are
+deliberately not published here. After opening the monitor or replacing a parameter module, a patient leakage current test
+must pass before the monitor goes back into clinical use.</div>
+
+<div class="bmp-box bmp-toc">
+<strong>On this page</strong><br>
+<a href="#overview">1. Models, parameters and specifications</a><br>
+<a href="#inside">2. What's inside: boards and how they connect</a><br>
+<a href="#schedule">3. Preventive maintenance schedule</a><br>
+<a href="#tests">4. Performance tests and pass limits</a><br>
+<a href="#nibp">5. NIBP accuracy, leak test and calibration</a><br>
+<a href="#co2">6. CO2 leak test, accuracy and calibration</a><br>
+<a href="#ibp">7. IBP calibration and other checks</a><br>
+<a href="#faults">8. Troubleshooting by symptom</a><br>
+<a href="#upgrade">9. Software upgrade notes</a><br>
+<a href="#safety">10. Electrical safety limits</a><br>
+<a href="#tips">11. Technician's tips</a>
+</div>
+
+<h2 id="overview">Models, parameters and specifications</h2>
+<table>
+<tr><th>Models</th><td>iMEC12 (12"), iMEC10 (10") and iMEC8 (8") colour LED-backlit LCD; touchscreen on fully configured units</td></tr>
+<tr><th>Parameters</th><td>ECG (3/5-lead) with Resp (lead I or II), SpO<sub>2</sub> (Mindray, Nellcor or Masimo board), PR, NIBP,
+2 × Temp, 2 × IBP, cardiac output (C.O.) and CO<sub>2</sub> (Mindray sidestream, Oridion Microstream or Capnostat mainstream)</td></tr>
+<tr><th>Power</th><td>100–240 VAC, 50/60 Hz, 1.1–0.5 A; internal 11.1 V lithium-ion battery (4500 mAh or 2600 mAh versions)</td></tr>
+<tr><th>Rear connectors</th><td>AC inlet, equipotential terminal, VGA (secondary display), RJ45 network, multifunctional connector
+(analog output, defibrillator sync and nurse call) and USB</td></tr>
+<tr><th>Networking</th><td>Wired LAN and optional Wi-Fi to a central station; "View Others" between bedside monitors</td></tr>
+<tr><th>Data storage</th><td>Built-in SD card; export to USB drive</td></tr>
+<tr><th>Operating environment</th><td>0–40 °C (sidestream CO<sub>2</sub>: 5–40 °C), 15–95 % RH non-condensing</td></tr>
+<tr><th>Storage environment</th><td>−20 to 60 °C, 10–95 % RH</td></tr>
+</table>
+
+<h2 id="inside">What's inside: boards and how they connect</h2>
+<p>Knowing the layout makes fault-finding much quicker, because most faults come down to one board or one cable.</p>
+<p><strong>Front housing</strong></p>
+<ul>
+<li><strong>Main board:</strong> the heart of the monitor. It runs the display and backlight, wired and wireless networking,
+data storage (including the SD card), audio, USB, and serial links to every module.</li>
+<li><strong>Key board and navigation knob:</strong> reads the hardkeys and the rotary encoder, and talks to the main board over a serial link.</li>
+<li><strong>Power switch and indicator board:</strong> the on/off key and the AC, battery and power LEDs. It connects through the key board.</li>
+<li><strong>Alarm lamp board:</strong> the red/yellow lamp on top, driven directly by the main board.</li>
+<li><strong>Display, touchscreen and touchscreen control board.</strong> Display cables differ between the 8", 10" and 12" models and are not interchangeable.</li>
+</ul>
+<p><strong>Rear housing</strong></p>
+<ul>
+<li><strong>AC/DC power board:</strong> converts mains into a single DC bus (about 15 V) that feeds everything else.</li>
+<li><strong>Interface (connector) board:</strong> the signal hub. It handles DC/DC conversion (12 V and 5 V rails), battery
+charging and detection, and power on/off control, and carries the RJ45, USB, VGA and multifunctional connectors.
+Every rear board reaches the main board through it.</li>
+<li><strong>Battery interface board</strong> and the lithium battery. The monitor detects the battery and its capacity through the battery's own contacts.</li>
+<li><strong>Multi-parameter module:</strong> ECG, Resp, NIBP (with its pump and valve), Temp and IBP, with the SpO<sub>2</sub> board stacked on it.</li>
+<li><strong>C.O. and CO<sub>2</sub> modules</strong> (optional), the <strong>recorder</strong> (optional) and the speaker.</li>
+</ul>
+
+<h2 id="schedule">Preventive maintenance schedule</h2>
+<table>
+<thead><tr><th>Check</th><th>When</th></tr></thead>
+<tr><td>Visual inspection</td><td>At installation or reinstallation, and at every PM</td></tr>
+<tr><td>NIBP accuracy, leak test and calibration</td><td><strong>At least once a year</strong>, after repair or replacement of the NIBP parts, or whenever readings are suspect</td></tr>
+<tr><td>Sidestream / Microstream CO<sub>2</sub> leak test, accuracy and calibration</td><td><strong>At least once a year</strong>, after module repair, or whenever readings are suspect</td></tr>
+<tr><td>ECG, Resp, SpO<sub>2</sub>, Temp, IBP, C.O. and mainstream CO<sub>2</sub> performance tests</td><td><strong>At least every two years</strong>, after module repair, or whenever readings are suspect</td></tr>
+<tr><td>Electrical safety test</td><td><strong>At least every two years</strong>, after any repair, and after the monitor has been dropped</td></tr>
+<tr><td>Power-on test</td><td>At installation, and after any repair or main-unit part replacement</td></tr>
+<tr><td>Touchscreen calibration</td><td>When touch positions are wrong, or after touchscreen replacement</td></tr>
+<tr><td>Recorder check</td><td>After any recorder repair or replacement</td></tr>
+<tr><td>Battery function check</td><td>At installation and whenever the battery is replaced</td></tr>
+<tr><td>Nurse call and analog output tests</td><td>When the user reports a problem with these outputs</td></tr>
+</table>
+<p>Many hospitals simply run the full list once a year, which keeps one PM record per monitor.</p>
+
+<h2 id="tests">Performance tests and pass limits</h2>
+<table>
+<thead><tr><th>Test</th><th>Set-up</th><th>Pass limit</th></tr></thead>
+<tr><td>Power-on</td><td>Battery in, AC connected, switch on</td><td>AC and battery LEDs on; alarm lamp yellow then red then off; beep at start-up; main screen appears</td></tr>
+<tr><td>ECG</td><td>Patient simulator, sinus rhythm 80 bpm, 1 mV</td><td>Clean waveform, HR <strong>80 ± 1 bpm</strong>; lead-off message for each lead; pace marks shown with paced signal and Paced = Yes</td></tr>
+<tr><td>ECG calibration</td><td>Diagnostic filter, Maintenance → Calibrate ECG</td><td>Square wave matches the scale within <strong>5 %</strong></td></tr>
+<tr><td>Resp</td><td>Simulator, lead II, 1500 Ω base, 0.5 Ω delta, 40 rpm</td><td>Undistorted wave, <strong>40 ± 2 rpm</strong></td></tr>
+<tr><td>SpO<sub>2</sub></td><td>Sensor on a healthy volunteer's finger</td><td>Pleth wave and PR shown, SpO<sub>2</sub> <strong>95–100 %</strong>; Sensor Off alarm when removed</td></tr>
+<tr><td>NIBP</td><td>See the NIBP section below</td><td>Within <strong>±3 mmHg</strong> at 0, 50 and 200 mmHg; leak no more than <strong>6 mmHg/min</strong></td></tr>
+<tr><td>Temp</td><td>Resistance box 1354.9 Ω (equals 37 °C) on each channel</td><td><strong>37 ± 0.1 °C</strong></td></tr>
+<tr><td>IBP</td><td>Simulator, zero, then 200 mmHg static</td><td><strong>200 ± 2 mmHg</strong>; correct ART (120/80) and LV (120/0) waveforms on each channel</td></tr>
+<tr><td>C.O.</td><td>Simulator: blood temp 37 °C, injectate 24 °C (Auto IT off), comp. constant 0.542, C.O. 5 L/min</td><td>Blood temp <strong>37 ± 0.1 °C</strong>, C.O. <strong>5 ± 0.25 L/min</strong></td></tr>
+<tr><td>Mainstream CO<sub>2</sub></td><td>Zero; apnea time 10 s; then alternate 6 % CO<sub>2</sub> and air/N<sub>2</sub> at 2–5 L/min every 6–10 s</td><td>Zero succeeds; CO<sub>2</sub> Apnea alarm works; reads 6 % (see the CO<sub>2</sub> note below)</td></tr>
+<tr><td>Nurse call</td><td>Oscilloscope on the multifunctional connector; normally open contact</td><td>1 s pulses (Pulse mode) or a continuous high level (Continuous mode) during an alarm</td></tr>
+<tr><td>Analog output</td><td>Simulator in, oscilloscope on the multifunctional connector</td><td>Waveform on the oscilloscope matches the screen</td></tr>
+<tr><td>Recorder</td><td>Print ECG; open the door or remove the paper; set auto alarm recording</td><td>Clear printout; correct prompt messages; alarm recordings triggered</td></tr>
+<tr><td>Battery</td><td>Run on AC, insert the battery, then unplug AC</td><td>Keeps running without interruption; run time meets the operator's manual specification</td></tr>
+</table>
+
+<h2 id="nibp">NIBP accuracy, leak test and calibration</h2>
+<p><strong>Tools:</strong> a T-piece, tubing, a hand bulb, a <strong>500 ml rigid vessel</strong> (or a cuff wrapped around a
+cylinder) and a reference manometer accurate to 1 mmHg or better. An NIBP simulator can replace the bulb and manometer.</p>
+<p><strong>Accuracy test</strong> (from the normal Maintenance menu, no password):</p>
+<ol>
+<li>Connect the monitor's NIBP port, the manometer and the bulb to the vessel through the T-piece.</li>
+<li>With the system open to air, check that both the manometer and the monitor read 0 mmHg.</li>
+<li>Start <em>NIBP Accuracy Test</em>, pump to <strong>50 mmHg</strong>, wait about 10 s, and compare. Repeat at <strong>200 mmHg</strong>.</li>
+<li>A difference of more than <strong>3 mmHg</strong> means the NIBP needs calibrating.</li>
+</ol>
+<p><strong>Leak test</strong> (only after the accuracy test passes): adult patient category, adult cuff around a cylinder, then run
+<em>NIBP Leakage Test</em>. The cuff deflates by itself after about 20 s. No message means pass, and
+<em>NIBP Pneumatic Leak</em> means a leak. Check the cuff, hose and connectors before suspecting the internal pneumatics.
+For a manual check, pump the vessel to <strong>250 mmHg</strong>, let it settle for 5 s, and the pressure must not fall more than
+<strong>6 mmHg in 60 s</strong>.</p>
+<p><strong>Calibration</strong> (Factory Maintenance → Calibrate NIBP, password required): calibrate three points with the same set-up:</p>
+<ol>
+<li>The measurement circuit at <strong>150 mmHg</strong></li>
+<li>The adult/paediatric overpressure circuit at <strong>330 mmHg</strong></li>
+<li>The neonatal overpressure circuit at <strong>165 mmHg</strong></li>
+</ol>
+<p>Let the pressure stabilise before pressing <em>Calibrate</em> at each point. If calibration fails, it is almost always a leak in the test set-up, so fix that and repeat.</p>
+
+<h2 id="co2">CO<sub>2</sub> leak test, accuracy and calibration (sidestream and Microstream)</h2>
+<p><strong>Leak test:</strong> after warm-up, block the sample inlet (or the water trap inlet) completely with a finger.</p>
+<ul>
+<li><strong>Sidestream:</strong> <em>CO<sub>2</sub> FilterLine Err</em> appears. Keep it blocked for 30 s more. If the alarm stays, there is no leak (flow has dropped below 10 ml/min).</li>
+<li><strong>Microstream:</strong> <em>CO<sub>2</sub> Purging</em> appears first. Keep it blocked for 30 s more. If <em>CO<sub>2</sub> FilterLine Err</em> follows, there is no leak.</li>
+</ul>
+<p><strong>Accuracy and calibration:</strong> you need a cylinder of <strong>6 % CO<sub>2</sub></strong> (balance N<sub>2</sub>), a T-piece
+and tubing, with one arm of the T open to air so the module samples at atmospheric pressure.</p>
+<ol>
+<li>Confirm warm-up is complete and the leak test has passed.</li>
+<li>Open <em>User Maintenance → Maintain CO<sub>2</sub> → Calibrate CO<sub>2</sub></em> (password required).</li>
+<li>Select <strong>Zero</strong> with the module sampling room air.</li>
+<li>Flow the 6 % gas with a visible excess venting from the T-piece, and check the live reading.</li>
+<li>To calibrate, enter the cylinder concentration, wait for a stable reading, then select <em>Calibrate CO<sub>2</sub></em>.
+<em>Calibration Completed!</em> confirms success. If it fails, repeat after re-checking for leaks.</li>
+</ol>
+<p><strong>Note on the tolerance:</strong> the manual is not consistent here. Its procedure and its maintenance report accept
+<strong>6 ± 0.3 %</strong>, but the preventive maintenance report form prints ±0.05 %, which is actually the tolerance of the gas cylinder itself.
+±0.3 % is the realistic acceptance limit. For mainstream CO<sub>2</sub>, check that the barometric pressure set in the CO<sub>2</sub>
+maintenance menu matches your local pressure before testing.</p>
+
+<h2 id="ibp">IBP calibration and other checks</h2>
+<ul>
+<li><strong>IBP calibration with a simulator:</strong> zero the channel, set the simulator to 200 mmHg static, open
+<em>Maintenance → Cal. IBP Press.</em>, set 200 mmHg and press <em>Calibrate</em> for that channel.</li>
+<li><strong>IBP calibration without a simulator:</strong> connect the transducer, a sphygmomanometer and a bulb through a 3-way stopcock and
+T-piece. Zero the transducer, pump to the target pressure, set the calibration value to match the sphygmomanometer
+reading, then calibrate. If a reusable transducer is used, check it together with the monitor.</li>
+<li><strong>Touchscreen:</strong> <em>Maintenance → Cal. Touchscreen</em>, then tap the centre of each target in turn. If touch doesn't
+work at all, first check for the touch-disabled symbol: a long press (about 3 s) on the Main Menu QuickKey turns touch back on.</li>
+<li><strong>Recorder disabled?</strong> If the recorder LED is off and nothing prints, check that the recorder is enabled in Factory Maintenance before changing hardware.</li>
+<li><strong>Status and versions:</strong> <em>Maintenance → Monitor Information</em> and <em>Software Version</em> show start-up and self-test
+data and versions without a password. Record them on your PM report.</li>
+</ul>
+
+<h2 id="faults">Troubleshooting by symptom</h2>
+<p>Clear any technical alarm on screen first. The operator's manual lists their causes. Then work from the cheapest fix to the
+most expensive: settings, then cables and connectors, then the board.</p>
+<table>
+<thead><tr><th>Symptom</th><th>Check first</th><th>Then suspect</th></tr></thead>
+<tr><td>Won't switch on, no LEDs</td><td>AC connection and battery charge; cables from power switch board, key board, power board and interface board to the main board</td><td>Power switch and indicator board, power board, interface board, main board (in that order)</td></tr>
+<tr><td>No +12 V or +5 V</td><td>Switch off and restart; disconnect AC for 5 s, reconnect and restart (clears power-supply protection)</td><td>Power board</td></tr>
+<tr><td>Screen blank but monitor works (alarms, sound)</td><td>Display signal and backlight cables to the main board; the display signal cable is a known weak point, so try a new one first</td><td>Display, main board</td></tr>
+<tr><td>Image distorted or overlapped</td><td>Display cables and connectors</td><td>Display, main board</td></tr>
+<tr><td>Secondary display blank or noisy</td><td>VGA cable</td><td>Interface board, main board</td></tr>
+<tr><td>Touchscreen not responding</td><td>Touch-disabled symbol (long-press Main Menu); cables between touchscreen, touch control board, key board and main board</td><td>Touch control board, touchscreen, main board</td></tr>
+<tr><td>Touch lands in the wrong place</td><td>Run touchscreen calibration</td><td>Touchscreen</td></tr>
+<tr><td>Alarm lamp dead or wrong colour</td><td>Alarm lamp cable to the main board</td><td>Alarm lamp board, main board</td></tr>
+<tr><td>Keys or knob not working</td><td>Cables between knob, key board and main board</td><td>Knob encoder, key board</td></tr>
+<tr><td>No key sound</td><td>Key volume in Screen Setup; speaker cable</td><td>Speaker, interface board, main board</td></tr>
+<tr><td>No alarm sound</td><td>Alarm volume and minimum alarm volume settings; speaker cable</td><td>Speaker, interface board, main board</td></tr>
+<tr><td>Battery won't charge, isn't detected, or the level is wrong</td><td>Try a known-good battery; cable between battery interface board and interface board</td><td>Battery interface board, interface board</td></tr>
+<tr><td>Battery abnormal after a power-management software upgrade</td><td>Upgrade the power-management software again, then fully power-cycle the monitor</td><td>Interface board</td></tr>
+<tr><td>Recorder: no printout</td><td>Recorder enabled in Factory Maintenance; paper loaded the right way (thermal side to the head); recorder cable; 5 V and 12 V supply</td><td>Recorder</td></tr>
+<tr><td>Recorder: faint print or paper not feeding</td><td>Paper roll seated properly; clean the print head and roller</td><td>Print head, recorder</td></tr>
+<tr><td>Analog output not working</td><td>Cable between parameter board and interface board</td><td>Interface board, parameter board</td></tr>
+<tr><td>USB device or data export fails</td><td>Data transfer method set to USB drive (User Maintenance → Others); cable from interface board to main board</td><td>Interface board, main board</td></tr>
+<tr><td>Can't review patient data</td><td>Patient admitted correctly; SD card full, so delete old patient data and readmit</td><td>SD card, main board</td></tr>
+<tr><td>Wired network drops or won't connect</td><td>LAN cable no longer than 50 m; IP address conflict</td><td>Interface board, main board</td></tr>
+<tr><td>"View Others" refuses a bed</td><td>Only 4 monitors can view one bed at the same time; extra requests are ignored</td><td>IP configuration</td></tr>
+<tr><td>Wi-Fi unstable</td><td>Signal strength; antenna loose or detached inside the housing; IP conflict</td><td>Main board</td></tr>
+</table>
+
+<h2 id="upgrade">Software upgrade notes</h2>
+<ul>
+<li>Upgrades are done from a PC running Mindray's <strong>System Update Tool</strong>, over a network cable (a crossover cable, or a switch), with fixed IP addresses on both sides.
+Avoid upgrading on a busy hospital network with many PCs.</li>
+<li>Upgrade packages are <strong>.pkg</strong> files. Make sure you have the correct package for the monitor.</li>
+<li>Upgrade in order: <strong>Linux kernel (with drivers) → system software package → module software</strong>. Upgrading the kernel
+clears everything except module software, so the later steps are not optional.</li>
+<li><strong>Never</strong> lose power while the boot program is upgrading. A failed boot upgrade means the main board goes back to the factory.</li>
+<li>Disconnect the patient and save important data before any upgrade.</li>
+</ul>
+
+<h2 id="safety">Electrical safety limits</h2>
+<p>The manual's appendix follows IEC 60601-1 limits. Use your hospital's chosen standard (many use IEC 62353 for routine tests) and analyser:</p>
+<table>
+<thead><tr><th>Test</th><th>Normal condition</th><th>Single fault</th></tr></thead>
+<tr><td>Earth leakage</td><td>500 µA (300 µA in the USA)</td><td>1000 µA</td></tr>
+<tr><td>Patient leakage, CF applied parts (ECG)</td><td>10 µA</td><td>50 µA</td></tr>
+<tr><td>Patient leakage, BF applied parts</td><td>100 µA AC (10 µA DC)</td><td>500 µA AC (50 µA DC)</td></tr>
+<tr><td>Mains on applied part</td><td colspan="2">CF: 50 µA &nbsp;·&nbsp; BF: 5000 µA</td></tr>
+<tr><td>Patient auxiliary current</td><td>CF: 10 µA &nbsp;·&nbsp; BF: 100 µA AC</td><td>CF: 50 µA &nbsp;·&nbsp; BF: 500 µA AC</td></tr>
+</table>
+
+<h2 id="tips">Technician's tips</h2>
+<ul>
+<li>A blank screen on an otherwise working monitor is very often just the display signal cable. Swap it before ordering a display or main board.</li>
+<li>When a board is suspect, swap in a known-good board and re-test. If the fault stays, put the original back and keep looking.</li>
+<li>Most NIBP calibration failures come from a leaking test set-up. Check every joint of the T-piece and vessel first.</li>
+<li>Open the monitor only on a clean, padded surface, wear an ESD wrist strap, and take care of the anti-glare screen and the
+two locating lugs at the front of the rear housing.</li>
+<li>Check the waterproof seals before closing the housing. A missing seal is how fluid gets onto the main board.</li>
+<li>Record the software version at every PM. It saves time when Mindray support asks for it.</li>
+</ul>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/search/label/Patient%20Monitors">All patient monitor manuals and guides</a></li>
+<li><a href="/search/label/Mindray">All Mindray posts</a></li>
+<li><a href="/p/biomedical-manual-library.html">Biomedical Manual Library</a></li>
+</ul>
+
+<p style="font-size:.85em;color:#7b8794">Mindray and iMEC are trademarks of Shenzhen Mindray Bio-Medical Electronics Co., Ltd.
+This is an independent technician's guide, not affiliated with or endorsed by Mindray. Official service documentation, passwords
+and training are available to authorised service engineers from Mindray.</p>
+
+</div>

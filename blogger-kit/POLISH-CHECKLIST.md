@@ -15,6 +15,7 @@ In Blogger, open the post, click **Edit**, then:
 | `2026/12/hamilton-c3-ventilator.html` | HAMILTON-C3 Service Software Guide: Calibration & Tests | Ventilators, Hamilton Medical, Service Guides, Preventive maintenance | HAMILTON-C3 service mode explained: how to enter it, calibrations, component and system tests, pass tolerances and the PM sequence. |
 | `2026/12/link-gold-table-top-autoclave.html` | Linkgold L1-R23 Autoclave Manual PDF & Error Codes Er01–Er99 | Sterilizers, Linkgold, User Manuals, Error Codes, Preventive maintenance | Linkgold L1-R23 18L/23L Class B autoclave manual PDF: programs, specs, Er01–Er99 error codes with fixes and a maintenance schedule. |
 | `2026/12/shinva-mast-pulse-vacuum-steam.html` | Shinva MAST Sterilizer Guide: Alarm Codes, Programs & PM | Sterilizers, Shinva, Service Guides, Error Codes, Preventive maintenance | Shinva MAST-A/H/V steam sterilizer guide: P01–P18 programs, alarm codes with fixes, leak test and B&D limits, full maintenance schedule. |
+| `2026/12/mindray-imec-patient-monitor-service.html` | Mindray iMEC12/10/8 Service Guide: PM, Calibration & Faults | Patient Monitors, Mindray, Service Guides, Preventive maintenance | Mindray iMEC12, iMEC10 and iMEC8 patient monitor service guide: PM schedule, NIBP and CO2 calibration, test limits and fault-finding. |
 
 On the Stellar post, delete all 9 current labels first, then enter the new list. Labels that cover only one model (such as "ResMed Stellar 100") create near-empty label pages.
 
