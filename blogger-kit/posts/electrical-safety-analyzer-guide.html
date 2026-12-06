@@ -1,0 +1,251 @@
+<!--
+  NEW POST: Medical equipment electrical safety analyzers – IEC 62353 / IEC 60601-1 testing guide
+  Blogger: open the published post > Edit > "HTML view" > select all > paste everything below > Update.
+
+  Post title:          Electrical Safety Analyzer Guide: IEC 62353 Tests & Limits
+  Labels:              Test Equipment, Electrical Safety, Preventive maintenance
+  Permalink:           2026/12/electrical-safety-analyzer-guide.html
+  Search description:  How medical electrical safety analyzers work: IEC 62353 vs 60601-1, earth, insulation and leakage tests, pass limits and a step-by-step routine.
+
+  SOURCES: original write-up based on the Fluke Biomedical / Mediana test-equipment training (ESA615, IDA-6) from the KOFIH
+  programme, plus free online references (Rigel Medical "Practical Guide to IEC 62353", EBME, MDDI, Fluke Biomedical
+  application notes). No training slides are reproduced.
+  Ads: none placed manually. AdSense Auto ads (already on for the blog) fills the page.
+-->
+<style>
+.bmp{line-height:1.65;color:#1f2933}
+.bmp *{box-sizing:border-box}
+.bmp-box{background:#f4f8fa;border-left:4px solid #1d7a8c;border-radius:8px;padding:14px 18px;margin:16px 0}
+.bmp table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+.bmp th,.bmp td{border:1px solid #dde3e8;padding:8px 10px;text-align:left;vertical-align:top}
+.bmp th{background:#eef4f7}
+.bmp-toc a{text-decoration:none}
+.bmp-warn{background:#fff7ed;border-left:4px solid #d97706;border-radius:8px;padding:12px 16px;font-size:.92em;margin:16px 0}
+</style>
+<div class="bmp">
+
+<p>Every mains-powered medical device in a hospital can, if its insulation or earth connection fails, put current through a
+patient or a member of staff. An <strong>electrical safety analyzer</strong> is the instrument biomedical engineers use to prove that
+this isn't happening: it measures the earth connection, the insulation and the leakage currents of a device and compares them
+with the limits in international standards. This guide explains why the tests matter, which standard to use, what each test
+measures, the pass limits, and a step-by-step routine you can follow with any modern analyzer.</p>
+
+<div class="bmp-box"><strong>About these notes:</strong> written after hands-on test-equipment training with the Fluke Biomedical
+<strong>ESA615</strong> electrical safety analyzer and <strong>IDA-6</strong> infusion device analyzer during a KOFIH biomedical
+engineering programme in Korea (June 2026), with the limits checked against freely available references listed at the end.</div>
+
+<div class="bmp-box bmp-toc">
+<strong>On this page</strong><br>
+<a href="#why">1. Why electrical safety testing matters</a><br>
+<a href="#qa">2. Calibration, verification and adjustment</a><br>
+<a href="#classes">3. Equipment classes and applied part types</a><br>
+<a href="#standards">4. Which standard: IEC 60601-1, IEC 62353 or IEC 61010?</a><br>
+<a href="#tests">5. What an electrical safety analyzer measures</a><br>
+<a href="#limits">6. Pass limits</a><br>
+<a href="#routine">7. Step-by-step test routine</a><br>
+<a href="#tips">8. Practical tips and common mistakes</a><br>
+<a href="#other">9. Other biomedical test equipment (infusion, defib, simulators)</a><br>
+<a href="#records">10. Documentation and automation</a><br>
+<a href="#sources">11. Free references</a>
+</div>
+
+<h2 id="why">Why electrical safety testing matters</h2>
+<p>The effect of an electric shock depends on <strong>how much current</strong> flows, the <strong>path</strong> it takes through
+the body, and <strong>how long</strong> it flows. Approximate effects of 50/60 Hz current through the body (hand to hand or hand to foot):</p>
+<table>
+<thead><tr><th>Current</th><th>Typical effect (macroshock)</th></tr></thead>
+<tr><td>About 1 mA</td><td>Threshold of perception: a tingle</td></tr>
+<tr><td>Around 10–20 mA</td><td>Muscle contraction; the person may be unable to let go</td></tr>
+<tr><td>Around 20–50 mA</td><td>Severe shock, difficulty breathing</td></tr>
+<tr><td>About 50–100 mA and above</td><td>Ventricular fibrillation becomes likely, and the heart stops pumping effectively</td></tr>
+</table>
+<p>Hospitals add two extra risks. Patients often have <strong>broken skin, wet skin or electrodes</strong> that lower the body's
+resistance, and they may be unconscious and unable to pull away. Worse, catheters, pacing wires and some probes give current a
+direct path to the heart. This is <strong>microshock</strong>: currents of only tens of microamps applied directly to the heart can
+cause fibrillation. That is why limits for cardiac (CF) applied parts are as low as 10 µA.</p>
+<p>A good quality-assurance programme makes sure every device is <strong>safe, accurate and ready for patient use</strong>. It also pays
+for itself: scheduled testing catches faults before they become costly failures, keeps equipment in service longer, and protects
+patients from misdiagnosis or injury caused by faulty equipment.</p>
+
+<h2 id="qa">Calibration, verification and adjustment</h2>
+<p>These three terms are often mixed up:</p>
+<ul>
+<li><strong>Calibration:</strong> comparing a device's readings against a traceable reference.</li>
+<li><strong>Verification:</strong> objective evidence that the device meets its specification, usually a series of measurements against limits.</li>
+<li><strong>Adjustment:</strong> physically changing the device so it reads correctly. It is a corrective action, separate from calibration.</li>
+</ul>
+<p>A useful reminder is <strong>accuracy vs precision</strong>. Accurate means close to the true value, and precise means repeatable. You
+need both, and your test equipment must itself be calibrated, usually every year, with a valid certificate.</p>
+
+<h2 id="classes">Equipment classes and applied part types</h2>
+<p>The analyzer needs to know what it is testing, because the tests and limits depend on it.</p>
+<table>
+<thead><tr><th>Protection class</th><th>How it protects against shock</th><th>What it means for testing</th></tr></thead>
+<tr><td><strong>Class I</strong></td><td>Basic insulation <strong>plus a protective earth</strong> connected to exposed metal parts</td><td>Earth resistance test required; leakage tested with earth intact and open</td></tr>
+<tr><td><strong>Class II</strong></td><td>Double or reinforced insulation, no protective earth (symbol: a square inside a square)</td><td>No earth test; enclosure (touch) leakage measured from accessible parts</td></tr>
+<tr><td><strong>Internally powered</strong></td><td>Runs from an internal battery</td><td>Test applied parts; also test as Class I or II while connected to its charger or mains</td></tr>
+</table>
+<table>
+<thead><tr><th>Applied part type</th><th>Meaning</th><th>Typical examples</th></tr></thead>
+<tr><td><strong>Type B</strong></td><td>Body: applied part may be connected to earth; lowest protection</td><td>Some patient beds, lights, non-contact equipment</td></tr>
+<tr><td><strong>Type BF</strong></td><td>Body Floating: applied part isolated from earth</td><td>NIBP cuffs, SpO<sub>2</sub> probes, temperature probes, many ultrasound transducers</td></tr>
+<tr><td><strong>Type CF</strong></td><td>Cardiac Floating: highest isolation, suitable for direct cardiac contact</td><td>ECG leads on monitors, IBP transducers, defibrillator paddles, cardiac catheter devices</td></tr>
+</table>
+<p>Look for the symbols on the device label or next to each connector: a figure for B and BF (the BF figure inside a square) and a
+heart for CF. A "defibrillation-proof" applied part shows the same symbol with paddles beside it.</p>
+
+<h2 id="standards">Which standard: IEC 60601-1, IEC 62353 or IEC 61010?</h2>
+<table>
+<thead><tr><th>Standard</th><th>Who uses it</th><th>When</th></tr></thead>
+<tr><td><strong>IEC 60601-1</strong></td><td>Medical device manufacturers</td><td>Design and <strong>type testing</strong>, production testing. Some hospitals use parts of it for acceptance testing. Its tests (for example a 25 A earth bond test and mains voltage +10 % on applied parts) are demanding and are not meant to be repeated during routine maintenance.</td></tr>
+<tr><td><strong>IEC 62353</strong></td><td>Hospital biomedical teams, field service engineers</td><td><strong>Acceptance (before first use), routine (recurrent) tests and tests after repair.</strong> Simpler, quicker and gentler on the equipment, with three leakage measurement methods.</td></tr>
+<tr><td><strong>IEC 61010-1</strong></td><td>Laboratory equipment manufacturers</td><td>Design testing of <strong>clinical laboratory equipment</strong>. After installation, laboratory equipment is normally tested using IEC 62353 methods.</td></tr>
+</table>
+<p>In practice: <strong>use IEC 62353 for in-hospital testing</strong>, and follow the device manufacturer's service manual where it
+specifies particular tests or limits. In the USA, NFPA 99 and AAMI ES-1 also apply, and their limits differ slightly, so set your
+analyzer to the standard your country or hospital requires.</p>
+<table>
+<thead><tr><th>&nbsp;</th><th>IEC 62353 (routine)</th><th>IEC 60601-1 (type test)</th></tr></thead>
+<tr><td>Protective earth test current</td><td>At least 200 mA</td><td>25 A</td></tr>
+<tr><td>Protective earth limit</td><td>300 mΩ (with mains cord up to 3 m)</td><td>200 mΩ with cord, 100 mΩ without</td></tr>
+<tr><td>Leakage methods</td><td>Direct, differential or alternative</td><td>One method, many separate measurements</td></tr>
+<tr><td>Single-fault conditions</td><td>Not applied (open earth is part of the direct method)</td><td>Open neutral, open earth, reversed polarity, etc.</td></tr>
+<tr><td>Mains on applied part</td><td>Mains voltage (alternative method)</td><td>Mains voltage +10 %</td></tr>
+<tr><td>Insulation resistance</td><td>Optional, 500 V DC</td><td>Not part of the standard routine</td></tr>
+</table>
+
+<h2 id="tests">What an electrical safety analyzer measures</h2>
+<p>A modern analyzer such as the Fluke ESA615 (similar instruments are made by Rigel, Metron, Datrend, GMC and others) has a mains
+socket for the device under test (DUT), jacks for the applied parts, a test lead, and a built-in sequence for each standard. Its main functions are:</p>
+<ol>
+<li><strong>Mains voltage check:</strong> live to neutral (your nominal mains, for example 220–240 V), live to earth (about the same),
+and neutral to earth (close to 0 V). An abnormal reading means a wiring fault in the outlet. Stop and fix the outlet first.</li>
+<li><strong>Protective earth resistance:</strong> resistance from the earth pin of the mains plug to exposed metal on the device
+(Class I only). <strong>Zero (null) the test lead first</strong> so its resistance isn't counted.</li>
+<li><strong>Insulation resistance:</strong> applies <strong>500 V DC</strong> between mains parts and earth (and between mains or earth and
+applied parts) and reads megohms. Never touch the DUT while the high-voltage indicator is lit.</li>
+<li><strong>Equipment (operating) current:</strong> the current the device draws. A sudden change compared with last year, or with an
+identical unit, can reveal a failing motor, power supply or heater (for example a monitor's current rises while its NIBP pump runs).</li>
+<li><strong>Leakage currents:</strong>
+  <ul>
+  <li><strong>Earth leakage:</strong> current flowing down the protective earth wire.</li>
+  <li><strong>Touch (enclosure) current:</strong> current that would flow through a person touching the case.</li>
+  <li><strong>Patient leakage:</strong> current from the applied parts to earth.</li>
+  <li><strong>Patient auxiliary current:</strong> current flowing between applied parts, for example between ECG leads.</li>
+  <li><strong>Mains on applied part:</strong> current that flows if mains voltage appears on the patient, as a test of isolation.</li>
+  </ul>
+  Under IEC 60601-1 these are measured in normal condition and in single-fault conditions (open neutral, open earth) with normal and reversed polarity.</li>
+<li><strong>ECG and performance waveforms:</strong> many analyzers output simple ECG waveforms to confirm a monitor displays a trace after the safety test.</li>
+<li><strong>Point-to-point measurements:</strong> voltage, resistance or leakage between any two points. Useful for permanently installed
+equipment (X-ray rooms, sterilizers, treadmills), and for checking equipotential earth bonding in theatres and ICUs with a long test lead.</li>
+</ol>
+<p>Most analyzers have five applied-part jacks. For a 12-lead ECG, use an adapter box (such as the Fluke 1210) or tie the lead groups
+together as the standard allows.</p>
+
+<h2 id="limits">Pass limits</h2>
+<div class="bmp-warn">The values below are the commonly published limits. Always confirm them against the current edition of the standard
+your hospital follows and the manufacturer's service manual, which may set tighter limits for a particular device.</div>
+<p><strong>IEC 62353: routine and after-repair testing</strong></p>
+<table>
+<thead><tr><th>Test</th><th>Limit</th></tr></thead>
+<tr><td>Protective earth resistance, Class I, including a mains cord up to 3 m</td><td><strong>≤ 0.3 Ω</strong> (test current ≥ 200 mA)</td></tr>
+<tr><td>Detachable mains cord on its own</td><td><strong>≤ 0.1 Ω</strong></td></tr>
+<tr><td>Equipment leakage, direct or differential method</td><td>Class I: <strong>500 µA</strong> · Class II: <strong>100 µA</strong></td></tr>
+<tr><td>Equipment leakage, alternative method</td><td>Class I: <strong>1000 µA</strong> · Class II: <strong>500 µA</strong></td></tr>
+<tr><td>Applied part leakage (BF and CF parts, direct or alternative)</td><td>BF: <strong>5000 µA</strong> · CF: <strong>50 µA</strong></td></tr>
+<tr><td>Insulation resistance (500 V DC)</td><td>As specified by the manufacturer. Record the value and compare it with previous results: a falling trend is an early warning.</td></tr>
+</table>
+<p><strong>IEC 60601-1 (3rd edition): type test limits, often quoted for acceptance testing</strong></p>
+<table>
+<thead><tr><th>Leakage current</th><th>Normal condition</th><th>Single fault</th></tr></thead>
+<tr><td>Earth leakage</td><td>5000 µA</td><td>10 000 µA</td></tr>
+<tr><td>Touch (enclosure) current</td><td>100 µA</td><td>500 µA</td></tr>
+<tr><td>Patient leakage, type B / BF</td><td>100 µA</td><td>500 µA</td></tr>
+<tr><td>Patient leakage, type CF</td><td>10 µA</td><td>50 µA</td></tr>
+<tr><td>Patient auxiliary current, type B / BF</td><td>100 µA</td><td>500 µA</td></tr>
+<tr><td>Patient auxiliary current, type CF</td><td>10 µA</td><td>50 µA</td></tr>
+<tr><td>Mains on applied part</td><td colspan="2">BF: 5000 µA · CF: 50 µA</td></tr>
+</table>
+<p>(DC patient leakage limits are lower, for example 10 µA in normal condition for B and BF parts. Older 2nd-edition tables, and
+some manufacturers' manuals, still quote the earlier earth leakage limits of 500 µA normal and 1000 µA single fault.)</p>
+
+<h2 id="routine">Step-by-step test routine (IEC 62353)</h2>
+<ol>
+<li><strong>Prepare:</strong> check the analyzer's calibration date, plug it into a known-good earthed outlet, and run its mains
+voltage check. Select the right standard, the device class and the applied part types.</li>
+<li><strong>Visual inspection:</strong> often the most important step. Check the mains plug, cord and strain relief, enclosure cracks,
+missing screws, damaged labels, fuses of the correct rating, patient cables and connectors, and signs of fluid ingress or overheating.</li>
+<li><strong>Protective earth resistance</strong> (Class I): null the test lead, then clip it to each exposed metal part or earth point.
+Flex the mains cord along its length during the test, because an intermittent break shows up as a jumping reading.</li>
+<li><strong>Insulation resistance</strong> (if required): mains to protective earth, and applied parts to earth. Switch the device on so
+its internal switch doesn't hide the circuit. Skip or limit this test on devices whose manufacturer says it may damage them.</li>
+<li><strong>Leakage currents:</strong> measure equipment leakage and applied part leakage using the method suitable for the device
+(direct, differential or alternative). Connect all applied parts, grouped by type.</li>
+<li><strong>Functional test:</strong> confirm the device works normally after the safety test. Use the analyzer's ECG output, or the device's own self-test or performance checks.</li>
+<li><strong>Evaluate and document:</strong> pass or fail against the limits, record all measured values (not just "pass"), the analyzer
+serial number and calibration date, and label the device with the test date and next due date.</li>
+</ol>
+<p><strong>When to test:</strong> before first use (acceptance), after every repair that could affect safety (opening the enclosure,
+replacing a power supply, mains cord or patient module), and at regular intervals based on risk and the manufacturer's
+recommendation, commonly every 12 months for high-risk and patient-connected equipment, and up to every 24 months for low-risk
+equipment. Also test any device that has been dropped or had fluid spilled into it.</p>
+
+<h2 id="tips">Practical tips and common mistakes</h2>
+<ul>
+<li><strong>Never test a device connected to a patient.</strong> Insulation and some leakage tests put high voltage or mains voltage on the device and its applied parts.</li>
+<li><strong>Forgetting to null the test lead</strong> adds 0.1–0.2 Ω and can fail a good device.</li>
+<li><strong>Clip to bare metal</strong>, not to painted or anodised surfaces, or you will measure the paint.</li>
+<li><strong>Insulation readings of "infinity"</strong> are common with switch-mode power supplies. That isn't a fault, but it isn't proof of
+good insulation either. This is one reason IEC 62353 offers leakage measurement at mains voltage.</li>
+<li><strong>Mains voltage matters:</strong> leakage current is roughly proportional to voltage. Some analyzers scale readings to the nominal mains voltage. Know whether yours does.</li>
+<li><strong>A high leakage reading on a Class I device</strong> is often a mains filter (Y-capacitors) or a damp, contaminated power supply. On a patient
+cable it is often a damaged lead or fluid inside the connector. Clean, dry and re-test before condemning the device.</li>
+<li><strong>Multiple-socket outlets and trolleys:</strong> a medical system on a trolley with a multi-way extension must be tested as a whole,
+including the earth resistance through the extension.</li>
+<li><strong>Trend your results.</strong> A device that passes at 450 µA after reading 150 µA last year is telling you something.</li>
+</ul>
+
+<h2 id="other">Other biomedical test equipment</h2>
+<p>Electrical safety is only half of a PM. Performance analyzers check that the device does its clinical job correctly:</p>
+<table>
+<thead><tr><th>Analyzer</th><th>What it checks</th></tr></thead>
+<tr><td><strong>Infusion device analyzer</strong> (for example Fluke IDA-6)</td><td>Flow rate and volume accuracy, occlusion pressure and alarm, bolus, KVO, for volumetric, syringe and PCA pumps. Test at least annually, following the manufacturer and IEC 60601-2-24. Infusion pumps are one of the most frequently reported device types in adverse event reports, so accurate testing really matters.</td></tr>
+<tr><td><strong>Defibrillator analyzer</strong></td><td>Delivered energy, charge time, synchronised cardioversion, AED rhythm recognition, pacing output</td></tr>
+<tr><td><strong>Patient simulator</strong></td><td>ECG, respiration, NIBP, IBP, temperature and SpO<sub>2</sub> signals to verify monitors</td></tr>
+<tr><td><strong>Gas flow analyzer</strong></td><td>Ventilator and anaesthesia machine volume, flow, pressure and oxygen accuracy</td></tr>
+<tr><td><strong>Electrosurgical analyzer</strong></td><td>Output power into different loads and RF leakage</td></tr>
+</table>
+<p>For infusion pumps there are three ways to measure flow: a <strong>graduated burette</strong> (cheap and simple, but slow and prone to
+reading errors), a <strong>beaker and precision scale</strong> (accurate, but needs care with evaporation and residual volume), or an
+<strong>electronic analyzer</strong> (fastest and most repeatable, with automatic records, but the most expensive).</p>
+
+<h2 id="records">Documentation and automation</h2>
+<p>Auditors look for complete, legible, dated records with one report per asset and actual measured values. Common problems are
+missing paperwork, incomplete or illegible results, wrong dates and inconsistent procedures. Modern analyzers can store results and
+transfer them to a PC or straight to the hospital's CMMS (computerised maintenance management system). Workflow software such as
+Fluke's OneQA can lock a standard procedure, guide the technician step by step, set the analyzer automatically and attach the report
+to the work order. This saves time and, more importantly, makes every technician test the same way.</p>
+
+<div class="bmp-box"><strong>Questions about electrical safety testing or a particular analyzer?</strong> Leave a comment below and I'll reply.</div>
+
+<h2 id="sources">Free references</h2>
+<ul>
+<li>Rigel Medical: <em>A Practical Guide to IEC 62353</em> (free PDF on rigelmedical.com)</li>
+<li>EBME: <em>Electrical safety testing in accordance with IEC 62353</em> (ebme.co.uk articles)</li>
+<li>MDDI Online: <em>Safety Testing of Medical Devices: IEC 62353 Explained</em></li>
+<li>Fluke Biomedical: <em>Introduction to Electrical Safety Testing</em> application notes and webinars</li>
+<li>US FDA: Infusion Pump Improvement Initiative (background on infusion pump adverse events)</li>
+</ul>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/2026/12/mindray-imec-patient-monitor-service.html">Mindray iMEC patient monitor service guide (includes leakage limits)</a></li>
+<li><a href="/2025/07/understanding-anesthesia-machines-heart.html">Anesthesia machine guide</a></li>
+<li><a href="/p/biomedical-manual-library.html">Biomedical Manual Library</a></li>
+</ul>
+
+<p style="font-size:.85em;color:#7b8794">For education and maintenance reference. Electrical safety testing must be carried out by trained
+personnel using calibrated equipment, following the applicable standard, local regulations and the device manufacturer's instructions.
+Fluke, ESA615, IDA-6 and OneQA are trademarks of Fluke Corporation; other trademarks belong to their owners.</p>
+
+</div>
