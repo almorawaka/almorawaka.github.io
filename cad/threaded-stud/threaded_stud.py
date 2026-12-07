@@ -1,5 +1,6 @@
 """
-Threaded stud (35 mm; originally 255 mm) from the hand sketch: Ø21 crest, Ø19 root, pitch 14.5/8 mm.
+Threaded stud (35 mm; originally 255 mm) from the hand sketch: Ø21 crest, Ø19 root, pitch 14.5/8 mm,
+with an M12 x 1.75 internal thread through the centre.
 Real helical V-thread (not cosmetic), right-hand. Units: mm.
 
 Built by cutting a helical V-groove out of a Ø21 blank one turn at a time
@@ -14,6 +15,13 @@ D_MAJOR = 21.0           # thread tips (crest)
 D_MINOR = 19.0           # thread roots
 PITCH = 14.5 / 8         # 1.8125 mm
 END_CHAMFER = 1.0        # 45 deg chamfer at each end (0 for none)
+
+# Internal (tapped) thread through the centre, for an M12 x 1.75 screw
+# (screw measured: Ø11.6 over threads, Ø10 core, 6 threads in 10.5 mm)
+IN_D = 12.0              # internal thread major diameter (thread roots in the hole)
+IN_PITCH = 1.75
+IN_D1 = IN_D - 1.0825 * IN_PITCH   # ISO minor diameter = bore = 10.106 mm
+IN_COUNTERSINK = 0.5     # 90 deg countersink depth at each end of the hole (0 for none)
 
 r_root, r_tip = D_MINOR / 2, D_MAJOR / 2
 depth = r_tip - r_root
@@ -57,8 +65,49 @@ def build():
     return straight.intersect(trim)
 
 
+def tap(part):
+    """Cut an ISO metric internal thread (60 deg, P/8 root flat, P/4 crest) through the part."""
+    p = IN_PITCH
+    r1, r_maj = IN_D1 / 2, IN_D / 2
+    t30 = math.tan(math.radians(30))
+    w_bore = 0.75 * p                     # groove width at the bore (leaves P/4 crest flat)
+    w_root = w_bore - 2 * t30 * (r_maj - r1)   # = P/8 root flat at the major diameter
+    r_in = r1 - 0.05                      # start inside the bore for a clean cut
+    w_in = w_bore + 2 * t30 * (r1 - r_in)
+
+    ext = 2 * p
+    z0 = -ext
+    helix = cq.Wire.makeHelix(p, p, r_in, center=cq.Vector(0, 0, z0))
+    turn = (cq.Workplane("XZ")
+            .polyline([(r_in, z0 - w_in / 2), (r_maj, z0 - w_root / 2),
+                       (r_maj, z0 + w_root / 2), (r_in, z0 + w_in / 2)])
+            .close()
+            .sweep(cq.Workplane().add(helix), isFrenet=True)
+            .val())
+    n = math.ceil((LENGTH + 2 * ext) / p)
+    before = part.Volume()
+    bore = cq.Workplane("XY").workplane(offset=-1).circle(r1).extrude(LENGTH + 2).val()
+    part = part.cut(bore).cut(*[turn.translate(cq.Vector(0, 0, i * p)) for i in range(n)])
+
+    # check: removed volume = bore + ideal thread groove
+    steps = 2000
+    groove_per_mm = sum(2 * math.pi * (r1 + (i + .5) * (r_maj - r1) / steps)
+                        * (w_bore - 2 * t30 * (i + .5) * (r_maj - r1) / steps) / p
+                        * (r_maj - r1) / steps for i in range(steps))
+    expected = (math.pi * r1 ** 2 + groove_per_mm) * LENGTH
+    err = abs((before - part.Volume()) - expected) / expected
+    assert err < 2e-3, f"internal thread volume off by {err:.2%}"
+
+    if IN_COUNTERSINK > 0:
+        rc = r_maj + IN_COUNTERSINK
+        for z, d in ((0, 1), (LENGTH, -1)):
+            cone = cq.Solid.makeCone(rc, 0, rc, cq.Vector(0, 0, z - d * 0.0), cq.Vector(0, 0, d))
+            part = part.cut(cone)
+    return part
+
+
 if __name__ == "__main__":
-    rod = build()
+    rod = tap(build())
     bb = rod.BoundingBox()
     print(f"valid={rod.isValid()} volume={rod.Volume():.0f} mm^3 "
           f"size={bb.xlen:.2f} x {bb.ylen:.2f} x {bb.zlen:.2f} mm, turns={LENGTH / PITCH:.1f}")

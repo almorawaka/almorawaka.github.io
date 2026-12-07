@@ -1,4 +1,4 @@
-# Threaded stud, 35 mm (from hand sketch)
+# Threaded stud, 35 mm, with M12 tapped hole (from hand sketches)
 
 ![preview](preview.png)
 
@@ -10,6 +10,13 @@
 | Pitch | 14.5 ÷ 8 = 1.8125 mm (≈ 14 threads per inch) |
 | Thread | Sharp 60°-style V, right-hand, about 19 turns |
 | Ends | 1 mm × 45° chamfer |
+| **Centre hole** | **M12 × 1.75 internal thread, through all 35 mm** |
+| Hole bore (minor Ø) | 10.106 mm (ISO tap-drill size, use a 10.2 mm drill when machining) |
+| Hole thread roots (major Ø) | 12.0 mm |
+| Hole ends | 0.5 mm × 90° countersink |
+| Wall (Ø19 outer root to Ø12) | 3.5 mm |
+
+The hole fits the measured screw: Ø11.6 over the threads, Ø10 core, 6 threads in 10.5 mm, which is a standard M12 × 1.75.
 
 Files: `threaded_stud_35mm.step` (open in SolidWorks), `threaded_stud_35mm.stl` (3D printing), `threaded_stud.py` (source; edit and re-run to change sizes).
 
@@ -27,6 +34,9 @@ Files: `threaded_stud_35mm.step` (open in SolidWorks), `threaded_stud_35mm.stl` 
 
    On older versions: draw a **Helix/Spiral** (pitch 1.8125, height 35, start Ø21) on the end face, then
    **Swept Cut** a triangle 0.906 mm wide × 1 mm deep (top on Ø21, tip on Ø19) along it.
+
+4. **Centre hole:** Hole Wizard on an end face, at the centre point. Choose **Straight Tap**, ISO, **M12 × 1.75**,
+   end condition **Through All**. Tick *Cosmetic thread* or *Remove thread* for a modelled thread.
 
 **Faster option:** just extrude Ø21 × 35 and add **Insert > Annotations > Cosmetic Thread** (minor Ø19, pitch 1.8125).
 It's fine for drawings, and it keeps the model light.
