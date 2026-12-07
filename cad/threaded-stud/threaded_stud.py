@@ -1,15 +1,15 @@
 """
-255 mm threaded rod from the hand sketch: Ø21 crest, Ø19 root, pitch 14.5/8 mm.
+Threaded stud (35 mm; originally 255 mm) from the hand sketch: Ø21 crest, Ø19 root, pitch 14.5/8 mm.
 Real helical V-thread (not cosmetic), right-hand. Units: mm.
 
 Built by cutting a helical V-groove out of a Ø21 blank one turn at a time
 (a single 140-turn sweep is too much for the CAD kernel and cuts incorrectly).
-Run:  pip install cadquery && python threaded_255.py
+Run:  pip install cadquery && python threaded_stud.py
 """
 import math
 import cadquery as cq
 
-LENGTH = 255.0
+LENGTH = 35.0
 D_MAJOR = 21.0           # thread tips (crest)
 D_MINOR = 19.0           # thread roots
 PITCH = 14.5 / 8         # 1.8125 mm
@@ -62,5 +62,5 @@ if __name__ == "__main__":
     bb = rod.BoundingBox()
     print(f"valid={rod.isValid()} volume={rod.Volume():.0f} mm^3 "
           f"size={bb.xlen:.2f} x {bb.ylen:.2f} x {bb.zlen:.2f} mm, turns={LENGTH / PITCH:.1f}")
-    cq.exporters.export(rod, "threaded_rod_255mm.step")
-    cq.exporters.export(rod, "threaded_rod_255mm.stl", tolerance=0.02, angularTolerance=0.2)
+    cq.exporters.export(rod, "threaded_stud_35mm.step")
+    cq.exporters.export(rod, "threaded_stud_35mm.stl", tolerance=0.02, angularTolerance=0.2)
