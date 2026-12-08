@@ -21,6 +21,7 @@ END_CHAMFER = 1.0        # 45 deg chamfer at each end (0 for none)
 IN_D = 12.0              # internal thread major diameter (thread roots in the hole)
 IN_PITCH = 1.75
 IN_D1 = IN_D - 1.0825 * IN_PITCH   # ISO minor diameter = bore = 10.106 mm
+IN_CLEARANCE = 0.0       # extra radial gap for 3D printing (hole grows by 2x this); 0 = exact ISO
 IN_COUNTERSINK = 0.5     # 90 deg countersink depth at each end of the hole (0 for none)
 
 r_root, r_tip = D_MINOR / 2, D_MAJOR / 2
@@ -68,7 +69,7 @@ def build():
 def tap(part):
     """Cut an ISO metric internal thread (60 deg, P/8 root flat, P/4 crest) through the part."""
     p = IN_PITCH
-    r1, r_maj = IN_D1 / 2, IN_D / 2
+    r1, r_maj = IN_D1 / 2 + IN_CLEARANCE, IN_D / 2 + IN_CLEARANCE
     t30 = math.tan(math.radians(30))
     w_bore = 0.75 * p                     # groove width at the bore (leaves P/4 crest flat)
     w_root = w_bore - 2 * t30 * (r_maj - r1)   # = P/8 root flat at the major diameter
@@ -106,10 +107,27 @@ def tap(part):
     return part
 
 
+def report(name, part):
+    bb = part.BoundingBox()
+    print(f"{name}: valid={part.isValid()} volume={part.Volume():.0f} mm^3 "
+          f"size={bb.xlen:.2f} x {bb.ylen:.2f} x {bb.zlen:.2f} mm")
+
+
 if __name__ == "__main__":
+    # exact ISO model for SolidWorks / machining
     rod = tap(build())
-    bb = rod.BoundingBox()
-    print(f"valid={rod.isValid()} volume={rod.Volume():.0f} mm^3 "
-          f"size={bb.xlen:.2f} x {bb.ylen:.2f} x {bb.zlen:.2f} mm, turns={LENGTH / PITCH:.1f}")
+    report("threaded_stud_35mm", rod)
     cq.exporters.export(rod, "threaded_stud_35mm.step")
     cq.exporters.export(rod, "threaded_stud_35mm.stl", tolerance=0.02, angularTolerance=0.2)
+
+    # 3D-print versions with a looser hole, plus short 8 mm test rings
+    full_length = LENGTH
+    for c in (0.2, 0.3, 0.4):
+        IN_CLEARANCE = c
+        tag = f"{int(round(c * 100)):02d}"
+        for LENGTH, name in ((full_length, f"print/threaded_stud_35mm_clear0{tag}"),
+                             (8.0, f"print/test_ring_8mm_clear0{tag}")):
+            part = tap(build())
+            report(name, part)
+            cq.exporters.export(part, f"{name}.stl", tolerance=0.02, angularTolerance=0.2)
+    LENGTH, IN_CLEARANCE = full_length, 0.0

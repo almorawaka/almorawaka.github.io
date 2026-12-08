@@ -40,3 +40,18 @@ Files: `threaded_stud_35mm.step` (open in SolidWorks), `threaded_stud_35mm.stl` 
 
 **Faster option:** just extrude Ø21 × 35 and add **Insert > Annotations > Cosmetic Thread** (minor Ø19, pitch 1.8125).
 It's fine for drawings, and it keeps the model light.
+
+## 3D-printing versions (looser hole)
+Printed holes come out small, so the exact M12 hole is too tight for a real screw.
+The `print/` folder has the same stud with a looser M12 hole. The hole is wider all round by the given gap; the outer thread is unchanged.
+
+| File | Gap per side | Hole bore Ø | Hole thread root Ø |
+|---|---|---|---|
+| `threaded_stud_35mm.stl` / `.step` | 0 (exact ISO) | 10.11 | 12.00 |
+| `print/threaded_stud_35mm_clear020.stl` | 0.2 mm | 10.51 | 12.40 |
+| `print/threaded_stud_35mm_clear030.stl` | 0.3 mm | 10.71 | 12.60 |
+| `print/threaded_stud_35mm_clear040.stl` | 0.4 mm | 10.91 | 12.80 |
+
+`print/test_ring_8mm_clear0XX.stl` are 8 mm tall slices of each version. Print all three together (about 15 minutes),
+find the one your screw turns into by hand, then print the full stud with that gap.
+Change `IN_CLEARANCE` in `threaded_stud.py` for any other gap.
