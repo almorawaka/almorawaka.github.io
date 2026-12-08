@@ -1,6 +1,6 @@
 """
 Threaded stud (35 mm; originally 255 mm) from the hand sketch: Ø21 crest, Ø19 root, pitch 14.5/8 mm,
-with an M12 x 1.75 internal thread through the centre.
+with an integral 27 mm hex collar on one end and an M12 x 1.75 internal thread through the centre.
 Real helical V-thread (not cosmetic), right-hand. Units: mm.
 
 Built by cutting a helical V-groove out of a Ø21 blank one turn at a time
@@ -21,6 +21,11 @@ END_CHAMFER = 1.0        # 45 deg chamfer at each end (0 for none)
 IN_D = 12.0              # internal thread major diameter (thread roots in the hole)
 IN_PITCH = 1.75
 IN_D1 = IN_D - 1.0825 * IN_PITCH   # ISO minor diameter = bore = 10.106 mm
+# Integral hex collar on one end (for a spanner); the 35 mm thread sits on top of it
+HEX_AF = 27.0            # across flats (spanner size)
+HEX_H = 8.0              # height
+HEX_CHAMFER_ANGLE = 30.0 # standard nut chamfer on the corners
+
 IN_CLEARANCE = 0.0       # extra radial gap for 3D printing (hole grows by 2x this); 0 = exact ISO
 IN_COUNTERSINK = 0.5     # 90 deg countersink depth at each end of the hole (0 for none)
 
@@ -66,8 +71,9 @@ def build():
     return straight.intersect(trim)
 
 
-def tap(part):
+def tap(part, length=None):
     """Cut an ISO metric internal thread (60 deg, P/8 root flat, P/4 crest) through the part."""
+    length = LENGTH if length is None else length
     p = IN_PITCH
     r1, r_maj = IN_D1 / 2 + IN_CLEARANCE, IN_D / 2 + IN_CLEARANCE
     t30 = math.tan(math.radians(30))
@@ -85,9 +91,9 @@ def tap(part):
             .close()
             .sweep(cq.Workplane().add(helix), isFrenet=True)
             .val())
-    n = math.ceil((LENGTH + 2 * ext) / p)
+    n = math.ceil((length + 2 * ext) / p)
     before = part.Volume()
-    bore = cq.Workplane("XY").workplane(offset=-1).circle(r1).extrude(LENGTH + 2).val()
+    bore = cq.Workplane("XY").workplane(offset=-1).circle(r1).extrude(length + 2).val()
     part = part.cut(bore).cut(*[turn.translate(cq.Vector(0, 0, i * p)) for i in range(n)])
 
     # check: removed volume = bore + ideal thread groove
@@ -95,16 +101,37 @@ def tap(part):
     groove_per_mm = sum(2 * math.pi * (r1 + (i + .5) * (r_maj - r1) / steps)
                         * (w_bore - 2 * t30 * (i + .5) * (r_maj - r1) / steps) / p
                         * (r_maj - r1) / steps for i in range(steps))
-    expected = (math.pi * r1 ** 2 + groove_per_mm) * LENGTH
+    expected = (math.pi * r1 ** 2 + groove_per_mm) * length
     err = abs((before - part.Volume()) - expected) / expected
     assert err < 2e-3, f"internal thread volume off by {err:.2%}"
 
     if IN_COUNTERSINK > 0:
         rc = r_maj + IN_COUNTERSINK
-        for z, d in ((0, 1), (LENGTH, -1)):
+        for z, d in ((0, 1), (length, -1)):
             cone = cq.Solid.makeCone(rc, 0, rc, cq.Vector(0, 0, z - d * 0.0), cq.Vector(0, 0, d))
             part = part.cut(cone)
     return part
+
+
+def hex_collar():
+    corner_d = HEX_AF / math.cos(math.radians(30))
+    hexagon = cq.Workplane("XY").polygon(6, corner_d).extrude(HEX_H).val()
+    drop = (corner_d - HEX_AF) / 2 * math.tan(math.radians(HEX_CHAMFER_ANGLE))
+    chamfer_body = (cq.Workplane("XZ")
+                    .polyline([(0, 0), (HEX_AF / 2, 0), (corner_d / 2 + 0.01, drop),
+                               (corner_d / 2 + 0.01, HEX_H - drop), (HEX_AF / 2, HEX_H), (0, HEX_H)])
+                    .close().revolve(360, (0, 0, 0), (0, 1, 0)).val())
+    return hexagon.intersect(chamfer_body)
+
+
+def stud_with_hex():
+    """Hex collar at z = 0..HEX_H, threaded stud above it, M12 hole through everything."""
+    collar = hex_collar()
+    stud = build().translate(cq.Vector(0, 0, HEX_H))
+    part = collar.fuse(stud).clean()
+    expected = collar.Volume() + stud.Volume()
+    assert abs(part.Volume() - expected) / expected < 1e-4, "hex/stud union failed"
+    return tap(part, HEX_H + LENGTH)
 
 
 def report(name, part):
@@ -115,19 +142,23 @@ def report(name, part):
 
 if __name__ == "__main__":
     # exact ISO model for SolidWorks / machining
-    rod = tap(build())
-    report("threaded_stud_35mm", rod)
-    cq.exporters.export(rod, "threaded_stud_35mm.step")
-    cq.exporters.export(rod, "threaded_stud_35mm.stl", tolerance=0.02, angularTolerance=0.2)
+    rod = stud_with_hex()
+    report("threaded_stud_35mm_hex27", rod)
+    cq.exporters.export(rod, "threaded_stud_35mm_hex27.step")
+    cq.exporters.export(rod, "threaded_stud_35mm_hex27.stl", tolerance=0.02, angularTolerance=0.2)
 
-    # 3D-print versions with a looser hole, plus short 8 mm test rings
+    # 3D-print versions with a looser hole, plus short 8 mm test rings (no hex)
     full_length = LENGTH
     for c in (0.2, 0.3, 0.4):
         IN_CLEARANCE = c
-        tag = f"{int(round(c * 100)):02d}"
-        for LENGTH, name in ((full_length, f"print/threaded_stud_35mm_clear0{tag}"),
-                             (8.0, f"print/test_ring_8mm_clear0{tag}")):
-            part = tap(build())
-            report(name, part)
-            cq.exporters.export(part, f"{name}.stl", tolerance=0.02, angularTolerance=0.2)
-    LENGTH, IN_CLEARANCE = full_length, 0.0
+        tag = f"0{int(round(c * 100)):02d}"
+        part = stud_with_hex()
+        report(f"print/threaded_stud_35mm_hex27_clear{tag}", part)
+        cq.exporters.export(part, f"print/threaded_stud_35mm_hex27_clear{tag}.stl",
+                            tolerance=0.02, angularTolerance=0.2)
+        LENGTH = 8.0
+        ring = tap(build())
+        report(f"print/test_ring_8mm_clear{tag}", ring)
+        cq.exporters.export(ring, f"print/test_ring_8mm_clear{tag}.stl", tolerance=0.02, angularTolerance=0.2)
+        LENGTH = full_length
+    IN_CLEARANCE = 0.0
